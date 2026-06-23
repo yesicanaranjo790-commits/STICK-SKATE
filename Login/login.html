@@ -1,0 +1,4468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Login - Club Deportivo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+:root {
+    --accent: #d61f2a;
+    --accent-2: #b51620;
+    --navy: #111111;
+    --text: #0f172a;
+    --muted: rgba(15, 23, 42, 0.66);
+    --bg: #f7f7f8;
+    --card: #ffffff;
+    --border: rgba(17, 17, 17, 0.12);
+    --shadow: 0 18px 50px rgba(17, 17, 17, 0.16);
+    --radius: 18px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-top: 64px;
+}
+
+h1, h2, h3, h4, h5, h6,
+.nav-title,
+.hero-kicker,
+.hero-title,
+.h2,
+.comp-title,
+.historia-drawer-title,
+.historia-hero-title,
+.historia-section-title,
+.inscripcion-title,
+.inscripcion-kicker,
+.instructor-name,
+.offer-title,
+.offer-index,
+.login-brand-title,
+.login-headline,
+.login-welcome {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+section { scroll-margin-top: 80px; }
+
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1200;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.96);
+    border-bottom: 1px solid rgba(17, 17, 17, 0.06);
+    backdrop-filter: blur(10px);
+    transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.nav.is-scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom-color: rgba(17, 17, 17, 0.10);
+    box-shadow: 0 10px 28px rgba(17, 17, 17, 0.08);
+}
+
+.nav-inner {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 22px;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-title {
+    font-weight: 900;
+    letter-spacing: -0.2px;
+    color: var(--navy);
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.nav-logo {
+    height: 46px;
+    width: auto;
+    display: block;
+}
+
+.hero-logo {
+    width: min(420px, 84vw);
+    height: auto;
+    display: block;
+    margin: 0;
+    filter: drop-shadow(0 18px 34px rgba(2, 6, 23, 0.18));
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #263244, #1e293b);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 13px 16px;
+    border-radius: 10px;
+    transition: color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-links a.is-current {
+    color: #ffffff;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    box-shadow: 0 8px 20px rgba(214, 31, 42, 0.28);
+}
+
+.nav-dd {
+    position: relative;
+}
+
+.nav-dd-btn {
+    background: transparent;
+    border: 0;
+    padding: 13px 16px;
+    font: inherit;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 10px;
+    transition: color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-dd-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-dd-btn.is-current {
+    color: #ffffff;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    box-shadow: 0 8px 20px rgba(214, 31, 42, 0.28);
+}
+
+.nav-dd-caret {
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid rgba(255, 255, 255, 0.82);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.82);
+    transform: rotate(45deg);
+    margin-top: -2px;
+}
+
+.nav-dd-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 220px;
+    background: linear-gradient(180deg, #253041, #1a2230);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.28);
+    padding: 8px;
+    display: none;
+}
+
+.nav-dd.is-open .nav-dd-menu {
+    display: block;
+}
+
+.nav-dd-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 10px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.90);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+}
+
+.nav-dd-item:hover {
+    background: rgba(214, 31, 42, 0.16);
+    color: #ffffff;
+}
+
+.nav-dd-item .k {
+    font-weight: 1000;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.52);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 18px;
+    padding-left: 8px;
+}
+
+.nav-actions .btn {
+    min-height: 44px;
+    padding: 11px 16px;
+    font-size: 11.5px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+}
+
+.nav-actions .btn-outline {
+    background: rgba(255,255,255,0.92);
+}
+
+.nav-actions .btn-primary {
+    box-shadow: 0 12px 24px rgba(214, 31, 42, 0.24);
+}
+
+.btn {
+    border: 1px solid rgba(2, 6, 23, 0.14);
+    background: rgba(255,255,255,0.90);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 12px;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn:hover { background: rgba(2,6,23,0.04); }
+
+.btn-primary {
+    background: var(--accent);
+    border-color: rgba(214, 31, 42, 0.35);
+    color: #fff;
+}
+
+.btn-primary:hover { background: var(--accent-2); }
+
+.btn-outline {
+    background: rgba(255,255,255,0.60);
+}
+
+.container {
+    width: min(1400px, 100%);
+    margin: 0 auto;
+    padding: 0 18px;
+}
+
+.hero {
+    position: relative;
+    padding: 22px 0 32px 0;
+    background: transparent;
+    overflow: hidden;
+}
+
+.hero-scroll {
+    margin-top: 22px;
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+}
+
+.hero-scroll-btn {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(2, 6, 23, 0.14);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.90);
+    color: var(--navy);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 16px 30px rgba(2,6,23,0.10);
+    animation: heroBounce 1.9s ease-in-out infinite;
+}
+
+.hero-scroll-btn:hover {
+    transform: translateY(-2px);
+}
+
+.hero-scroll-text {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: rgba(15, 23, 42, 0.52);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: -140px -80px auto -80px;
+    height: 520px;
+    background:
+        radial-gradient(650px 300px at 20% 40%, rgba(17, 17, 17, 0.18), transparent 60%),
+        radial-gradient(520px 260px at 70% 35%, rgba(214, 31, 42, 0.20), transparent 60%),
+        radial-gradient(520px 260px at 90% 10%, rgba(17, 17, 17, 0.10), transparent 60%);
+    filter: blur(10px);
+    pointer-events: none;
+}
+
+.hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+    align-items: center;
+}
+
+.hero-stack {
+    position: relative;
+    display: grid;
+    gap: 18px;
+}
+
+.hero-carousel-wide {
+    width: 100%;
+    height: clamp(320px, 58vh, 620px);
+}
+
+.hc-actions {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.hero-below {
+    padding: 22px 0 0 0;
+}
+
+.hero-below-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 72px minmax(320px, 0.9fr);
+    gap: 20px;
+    align-items: center;
+}
+
+.hero-below-copy {
+    max-width: 720px;
+}
+
+.hero-divider {
+    position: relative;
+    height: 100%;
+    min-height: 280px;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+}
+
+.hero-divider::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    bottom: 18px;
+    width: 2px;
+    background: linear-gradient(180deg, rgba(17,17,17,0.12), rgba(17,17,17,0.34), rgba(214,31,42,0.20));
+    border-radius: 999px;
+}
+
+.hero-divider::after {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: rgba(245, 245, 245, 0.96);
+    border: 2px solid rgba(214, 31, 42, 0.30);
+    box-shadow: 0 0 0 8px rgba(255,255,255,0.55);
+    z-index: 1;
+}
+
+.hero-below-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.hero-kicker {
+    display: inline-block;
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-size: 11px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.hero-title {
+    margin: 0;
+    font-size: 54px;
+    line-height: 0.95;
+    font-weight: 1000;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    font-style: italic;
+    color: var(--navy);
+    text-shadow: 0 12px 28px rgba(2, 6, 23, 0.12);
+}
+
+.hero-title .accent {
+    display: inline-block;
+    color: var(--accent);
+}
+
+.hero-sub {
+    margin-top: 14px;
+    color: rgba(15, 23, 42, 0.68);
+    max-width: 55ch;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.hero-location {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(214, 31, 42, 0.24);
+    background: rgba(255, 245, 245, 0.96);
+    color: #8f1d24;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 12px 30px rgba(2,6,23,0.08);
+}
+
+.hero-location .city {
+    color: var(--accent);
+}
+
+.hero-side {
+    position: relative;
+    padding: 18px 0 18px 8px;
+}
+
+.hero-side-title {
+    margin: 0;
+    color: var(--text);
+    font-size: clamp(34px, 4vw, 54px);
+    line-height: 0.96;
+    font-weight: 1000;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+}
+
+.hero-feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0 0;
+    display: grid;
+    gap: 12px;
+}
+
+.hero-feature-list li {
+    position: relative;
+    padding-left: 18px;
+    color: rgba(15, 23, 42, 0.76);
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.hero-feature-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(232,69,60,0.12);
+}
+
+.hero-side .btn {
+    margin-top: 18px;
+}
+
+.hero-actions {
+    margin-top: 18px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.hero-media {
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background:
+        radial-gradient(700px 280px at 30% 40%, rgba(11, 27, 51, 0.25), transparent 60%),
+        linear-gradient(180deg, rgba(2, 6, 23, 0.78), rgba(2, 6, 23, 0.35));
+    box-shadow: var(--shadow);
+    aspect-ratio: 4 / 3;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-media.hero-carousel-wide {
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.hero-carousel {
+    background: transparent;
+    cursor: pointer;
+}
+
+.hc-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.02);
+    transition: opacity 0.6s ease, transform 0.8s ease;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hc-slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.hc-caption {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 52px;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 10px 20px rgba(2,6,23,0.45);
+}
+
+.hc-caption .t {
+    font-weight: 1000;
+    text-transform: uppercase;
+    font-style: italic;
+    letter-spacing: -0.6px;
+    line-height: 1.05;
+    font-size: 22px;
+}
+
+.hc-caption .s {
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.80);
+    font-size: 13px;
+    line-height: 1.45;
+    max-width: 58ch;
+}
+
+.hc-dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 16px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+}
+
+.hc-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.55);
+    background: rgba(255,255,255,0.18);
+    cursor: pointer;
+}
+
+.hc-dot.is-active {
+    background: rgba(255,255,255,0.92);
+}
+
+.wa-float {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 80;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(2,6,23,0.10);
+    background: rgba(255,255,255,0.92);
+    box-shadow: var(--shadow);
+    color: rgba(15,23,42,0.85);
+    font-weight: 900;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.wa-float .icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: rgba(214,31,42,0.10);
+    color: var(--accent);
+    border: 1px solid rgba(214,31,42,0.18);
+}
+
+.wa-float:hover {
+    background: rgba(255,255,255,1);
+    color: rgba(15,23,42,0.95);
+}
+
+.hero-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(120deg, rgba(255,255,255,0.16), transparent 45%),
+        radial-gradient(380px 220px at 80% 20%, rgba(255,255,255,0.14), transparent 55%);
+    pointer-events: none;
+}
+
+.section {
+    padding: 44px 0;
+}
+
+.section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.h2 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 1000;
+    text-transform: uppercase;
+    font-style: italic;
+    letter-spacing: -0.6px;
+    color: var(--navy);
+}
+
+.h2::after {
+    content: "";
+    display: block;
+    width: 52px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--accent);
+    margin-top: 10px;
+}
+
+.p {
+    margin: 10px 0 0 0;
+    color: rgba(15, 23, 42, 0.62);
+    line-height: 1.65;
+    font-size: 14px;
+}
+
+.philo-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 16px;
+    align-items: stretch;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.card.pad { padding: 18px; }
+
+.stats {
+    margin-top: 14px;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    min-width: 140px;
+}
+
+.stat .n {
+    font-size: 22px;
+    font-weight: 1000;
+    color: var(--accent);
+}
+
+.stat .t {
+    margin-top: 2px;
+    color: rgba(15, 23, 42, 0.60);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.pillrow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.pillcard {
+    border-radius: 16px;
+    border: 1px solid rgba(214, 31, 42, 0.18);
+    background: rgba(255,255,255,0.90);
+    padding: 12px;
+}
+
+.pillcard h4 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 1000;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--navy);
+}
+
+.pillcard p {
+    margin: 8px 0 0 0;
+    color: rgba(15, 23, 42, 0.62);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.disciplinas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.offer-card {
+    border-radius: 22px;
+    border: 1px solid rgba(2,6,23,0.10);
+    background: rgba(255,255,255,0.92);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    min-height: 268px;
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.offer-card.is-accent {
+    border-color: rgba(214,31,42,0.55);
+}
+
+.offer-card::before,
+.contact-card::before,
+.pillcard::before,
+.disc::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 18px;
+    right: 18px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transform: scaleX(0.2);
+    transform-origin: center;
+    opacity: 0;
+    transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.offer-card:hover,
+.contact-card:hover,
+.pillcard:hover,
+.disc:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 26px 56px rgba(2,6,23,0.14);
+}
+
+.offer-card:hover::before,
+.contact-card:hover::before,
+.pillcard:hover::before,
+.disc:hover::before {
+    transform: scaleX(1);
+    opacity: 1;
+}
+
+.offer-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: rgba(214,31,42,0.10);
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.offer-index {
+    font-size: 22px;
+    font-weight: 1000;
+    color: var(--accent);
+    letter-spacing: -0.4px;
+}
+
+.offer-title {
+    margin: 0;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.25;
+}
+
+.offer-desc {
+    color: rgba(15, 23, 42, 0.62);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.instructores-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 260px);
+    gap: 64px;
+    justify-content: center;
+}
+
+.instructores-section {
+    background:
+        radial-gradient(900px 520px at 20% 25%, rgba(17, 17, 17, 0.12), transparent 60%),
+        radial-gradient(820px 480px at 85% 20%, rgba(214, 31, 42, 0.12), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,0.74), rgba(247,247,248,1));
+    border-top: 1px solid rgba(2,6,23,0.06);
+    border-bottom: 1px solid rgba(2,6,23,0.06);
+}
+
+.instructor-card {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+}
+
+.instructor-photo {
+    width: 240px;
+    height: 240px;
+    background: rgba(255,255,255,0.96);
+    box-shadow: 0 26px 70px rgba(2,6,23,0.16);
+    overflow: hidden;
+}
+
+.instructor-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(1.02) contrast(1.02);
+}
+
+.instructor-body {
+    padding: 18px 0 0 0;
+}
+
+.instructor-name {
+    margin: 0;
+    font-weight: 1000;
+    color: var(--navy);
+    text-transform: none;
+    letter-spacing: -0.4px;
+    font-size: 26px;
+}
+
+.instructor-spec {
+    margin-top: 10px;
+    color: rgba(15, 23, 42, 0.62);
+    font-size: 12px;
+    line-height: 1.25;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    font-weight: 800;
+}
+
+.disc {
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: var(--shadow);
+    padding: 14px;
+}
+
+.disc .name {
+    font-weight: 1000;
+    color: var(--navy);
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+}
+
+.disc .desc {
+    margin-top: 8px;
+    color: rgba(15, 23, 42, 0.62);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.pricing {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.price {
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: var(--shadow);
+    padding: 16px;
+}
+
+.price .plan {
+    font-weight: 1000;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-size: 12px;
+}
+
+.price .money {
+    margin-top: 10px;
+    font-size: 28px;
+    font-weight: 1000;
+    letter-spacing: -0.6px;
+}
+
+.price .money span {
+    color: rgba(15, 23, 42, 0.55);
+    font-size: 12px;
+    font-weight: 800;
+    margin-left: 6px;
+    letter-spacing: 0.4px;
+}
+
+.price ul {
+    margin: 12px 0 0 0;
+    padding-left: 18px;
+    color: rgba(15, 23, 42, 0.62);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.contact-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-section::before,
+.contact-section::after {
+    content: "";
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(8px);
+    pointer-events: none;
+    animation: floatShape 9s ease-in-out infinite;
+}
+
+.contact-section::before {
+    width: 320px;
+    height: 320px;
+    top: -80px;
+    left: -90px;
+    background: radial-gradient(circle, rgba(214, 31, 42, 0.16), transparent 68%);
+}
+
+.contact-section::after {
+    width: 360px;
+    height: 360px;
+    right: -120px;
+    bottom: -120px;
+    background: radial-gradient(circle, rgba(11, 27, 51, 0.14), transparent 68%);
+    animation-delay: -3s;
+}
+
+.contact-card {
+    position: relative;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.contact-card h4 {
+    margin: 0;
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: 1000;
+    letter-spacing: 0.4px;
+    color: var(--navy);
+}
+
+.contact-card p {
+    margin: 10px 0 0 0;
+    color: rgba(15, 23, 42, 0.62);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.inscripcion-section {
+    padding: 48px 0;
+    background:
+        radial-gradient(900px 420px at 15% 20%, rgba(17, 17, 17, 0.12), transparent 60%),
+        radial-gradient(760px 380px at 90% 80%, rgba(214, 31, 42, 0.10), transparent 58%),
+        linear-gradient(180deg, rgba(255,255,255,0.92), rgba(247,247,248,1));
+    border-top: 1px solid rgba(2,6,23,0.06);
+    border-bottom: 1px solid rgba(2,6,23,0.06);
+}
+
+.inscripcion-title {
+    text-align: center;
+    margin: 0;
+    font-size: 40px;
+    font-weight: 1000;
+    text-transform: uppercase;
+    font-style: italic;
+    letter-spacing: -0.8px;
+    color: var(--navy);
+    text-shadow: 0 10px 24px rgba(2,6,23,0.10);
+}
+
+.inscripcion-wrap {
+    margin-top: 28px;
+    display: grid;
+    gap: 22px;
+}
+
+.inscripcion-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.inscripcion-kicker {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 1000;
+    text-transform: uppercase;
+    color: var(--navy);
+    letter-spacing: -0.4px;
+}
+
+.inscripcion-line {
+    width: 100%;
+    max-width: 420px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--accent);
+    margin-top: 12px;
+}
+
+.inscripcion-copy {
+    color: rgba(15, 23, 42, 0.80);
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.inscripcion-copy p {
+    margin: 0 0 14px 0;
+}
+
+.inscripcion-form {
+    background: rgba(255,255,255,0.82);
+    border: 1px solid rgba(2,6,23,0.08);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 22px;
+}
+
+.inscripcion-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.inscripcion-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.inscripcion-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: rgba(15, 23, 42, 0.92);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.inscripcion-input,
+.inscripcion-textarea {
+    width: 100%;
+    border: 1px solid rgba(2, 6, 23, 0.14);
+    outline: none;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.92);
+    color: rgba(15, 23, 42, 0.92);
+    padding: 14px 16px;
+    font-size: 14px;
+    box-shadow: 0 18px 40px rgba(2,6,23,0.06);
+}
+
+.inscripcion-input::placeholder,
+.inscripcion-textarea::placeholder {
+    color: rgba(15, 23, 42, 0.48);
+}
+
+.inscripcion-input:focus,
+.inscripcion-textarea:focus {
+    border-color: rgba(214, 31, 42, 0.55);
+    box-shadow: 0 0 0 3px rgba(214, 31, 42, 0.14), 0 18px 40px rgba(2,6,23,0.08);
+}
+
+.inscripcion-textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.inscripcion-actions {
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.inscripcion-note {
+    margin-top: 10px;
+    color: rgba(15, 23, 42, 0.60);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.drawer-feedback {
+    margin-top: 14px;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.55;
+    border: 1px solid rgba(2,6,23,0.08);
+    background: rgba(255,255,255,0.86);
+    color: rgba(15,23,42,0.76);
+}
+
+.drawer-feedback.is-danger {
+    background: rgba(214,31,42,0.08);
+    border-color: rgba(214,31,42,0.20);
+    color: #8f1720;
+}
+
+.drawer-feedback.is-success {
+    background: rgba(34,197,94,0.10);
+    border-color: rgba(34,197,94,0.20);
+    color: #166534;
+}
+
+.codigo-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.codigo-summary-item {
+    border-radius: 16px;
+    border: 1px solid rgba(2,6,23,0.08);
+    background: rgba(255,255,255,0.9);
+    padding: 14px;
+}
+
+.codigo-summary-item .k {
+    color: rgba(15,23,42,0.50);
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.codigo-summary-item .v {
+    margin-top: 6px;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.codigo-helper {
+    margin-top: 14px;
+    color: rgba(15,23,42,0.58);
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+.codigo-hidden {
+    display: none !important;
+}
+
+.registro-steps {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.registro-step {
+    flex: 1 1 180px;
+    min-height: 66px;
+    border-radius: 18px;
+    border: 1px solid rgba(2,6,23,0.08);
+    background: rgba(255,255,255,0.74);
+    padding: 14px 16px;
+}
+
+.registro-step.is-active {
+    border-color: rgba(214,31,42,0.24);
+    box-shadow: 0 18px 36px rgba(214,31,42,0.10);
+}
+
+.registro-step-num {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: rgba(2,6,23,0.08);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.registro-step.is-active .registro-step-num {
+    background: var(--accent);
+    color: #fff;
+}
+
+.registro-step-title {
+    margin-top: 10px;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.registro-step-copy {
+    margin-top: 6px;
+    color: rgba(15,23,42,0.58);
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+
+.registro-pane {
+    display: none;
+}
+
+.registro-pane.is-active {
+    display: block;
+}
+
+.registro-actions {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.registro-actions-between {
+    justify-content: space-between;
+}
+
+.inscripcion-check {
+    margin-top: 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(2,6,23,0.08);
+    background: rgba(255,255,255,0.86);
+}
+
+.inscripcion-check input {
+    margin-top: 4px;
+    accent-color: var(--accent);
+}
+
+.inscripcion-check span {
+    color: rgba(15,23,42,0.72);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.upload-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.upload-card {
+    border-radius: 18px;
+    border: 1px solid rgba(2,6,23,0.08);
+    background: rgba(255,255,255,0.86);
+    padding: 16px;
+}
+
+.upload-card-title {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.upload-card-copy {
+    margin-bottom: 12px;
+    color: rgba(15,23,42,0.58);
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+
+.upload-card.wide {
+    grid-column: 1 / -1;
+}
+
+.login-section {
+    padding: 52px 0;
+    background:
+        radial-gradient(1200px 800px at 30% 30%, rgba(214, 31, 42, 0.10), transparent 55%),
+        radial-gradient(900px 650px at 80% 20%, rgba(255, 255, 255, 0.06), transparent 55%),
+        #0b0f14;
+    color: #e6e8ee;
+}
+
+.login-wrap {
+    display: grid;
+    place-items: center;
+    padding: 0 18px;
+}
+
+.login-panel {
+    width: min(1040px, 100%);
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.40);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+}
+
+.login-left {
+    padding: 34px 34px 26px 34px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.30), rgba(0,0,0,0.05));
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.login-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--accent);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+}
+
+.login-brand-title {
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+.login-brand-sub {
+    color: rgba(230, 232, 238, 0.68);
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+.login-headline {
+    margin-top: 10px;
+    font-size: 44px;
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.login-headline .accent {
+    color: var(--accent);
+}
+
+.login-desc {
+    margin-top: 14px;
+    max-width: 42ch;
+    color: rgba(230, 232, 238, 0.68);
+    line-height: 1.55;
+    font-size: 14px;
+}
+
+.login-features {
+    margin-top: 22px;
+    padding-left: 16px;
+    color: rgba(230, 232, 238, 0.68);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.login-features li { margin: 6px 0; }
+.login-features li::marker { color: var(--accent); }
+
+.login-footer {
+    margin-top: 26px;
+    color: rgba(230, 232, 238, 0.40);
+    font-size: 12px;
+}
+
+.login-right {
+    padding: 34px;
+    background: rgba(12, 16, 22, 0.62);
+}
+
+.login-welcome {
+    margin-top: 6px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.login-welcome-sub {
+    margin-top: 6px;
+    color: rgba(230, 232, 238, 0.68);
+    font-size: 13px;
+}
+
+.login-form { margin-top: 22px; }
+.login-field { margin-bottom: 14px; }
+
+.login-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: rgba(230, 232, 238, 0.80);
+    margin-bottom: 8px;
+}
+
+.login-req { color: var(--accent); }
+
+.login-input {
+    width: 100%;
+    padding: 12px 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    outline: none;
+    color: #e6e8ee;
+}
+
+.login-input:focus {
+    border-color: rgba(214, 31, 42, 0.55);
+    box-shadow: 0 0 0 3px rgba(214, 31, 42, 0.16);
+}
+
+.login-btn {
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 900;
+    transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.login-btn:hover { background: var(--accent-2); }
+.login-btn:active { transform: translateY(1px); }
+
+.login-error {
+    color: #ff4d5e;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.login-help {
+    margin-top: 14px;
+    color: rgba(230, 232, 238, 0.45);
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.4;
+}
+
+body.is-modal-open {
+    overflow: hidden;
+}
+
+.login-modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 9999;
+}
+
+.login-modal.is-open {
+    display: flex;
+}
+
+.login-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.68);
+    backdrop-filter: blur(10px);
+}
+
+.login-modal-dialog {
+    position: relative;
+    width: min(1040px, 100%);
+}
+
+.login-modal .login-panel {
+    background: rgba(255,255,255,0.96);
+    border: 1px solid rgba(2,6,23,0.10);
+    box-shadow: 0 28px 70px rgba(2,6,23,0.26);
+}
+
+.login-modal .login-left {
+    background: linear-gradient(180deg, rgba(246,247,251,1), rgba(255,255,255,1));
+    border-right: 1px solid rgba(2,6,23,0.08);
+}
+
+.login-modal .login-brand-sub,
+.login-modal .login-desc,
+.login-modal .login-features,
+.login-modal .login-footer {
+    color: rgba(15, 23, 42, 0.62);
+}
+
+.login-modal .login-right {
+    background: rgba(246,247,251,0.92);
+}
+
+.login-modal .login-welcome-sub,
+.login-modal .login-label,
+.login-modal .login-help {
+    color: rgba(15, 23, 42, 0.62);
+}
+
+.login-modal .login-input {
+    background: rgba(255,255,255,0.92);
+    border: 1px solid rgba(2,6,23,0.14);
+    color: rgba(15, 23, 42, 0.92);
+}
+
+.login-modal .login-input::placeholder {
+    color: rgba(15, 23, 42, 0.42);
+}
+
+.login-modal .login-help {
+    opacity: 1;
+}
+
+.login-modal .login-footer {
+    color: rgba(15, 23, 42, 0.42);
+}
+
+.login-modal .login-modal-close {
+    background: rgba(255,255,255,0.92);
+    border: 1px solid rgba(2,6,23,0.14);
+    color: rgba(2,6,23,0.85);
+}
+
+.login-modal .login-modal-close:hover {
+    background: rgba(246,247,251,1);
+}
+
+.login-modal-close {
+    position: absolute;
+    top: -46px;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(2,6,23,0.70);
+    color: rgba(255,255,255,0.90);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.login-modal-close:hover {
+    background: rgba(2,6,23,0.86);
+}
+
+.historia-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 1003;
+    display: none;
+}
+
+.historia-drawer.is-open {
+    display: block;
+}
+
+.historia-drawer-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.58);
+    backdrop-filter: blur(10px);
+}
+
+.historia-drawer-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    left: 0;
+    width: 100vw;
+    background: rgba(255,255,255,0.94);
+    border-left: 0;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    display: flex;
+    flex-direction: column;
+    padding-top: 64px;
+}
+
+.historia-drawer-head {
+    padding: 18px 18px 10px 18px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid rgba(2,6,23,0.08);
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+}
+
+.historia-drawer-title {
+    font-weight: 1000;
+    text-transform: uppercase;
+    font-style: italic;
+    letter-spacing: -0.6px;
+    color: var(--navy);
+    font-size: 24px;
+    margin: 0;
+}
+
+.historia-drawer-close {
+    border: 1px solid rgba(2,6,23,0.14);
+    background: rgba(255,255,255,0.9);
+    color: rgba(2,6,23,0.80);
+    border-radius: 12px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.historia-drawer-close:hover {
+    background: rgba(2,6,23,0.06);
+}
+
+.historia-drawer-body {
+    padding: 16px 18px 20px 18px;
+    overflow: auto;
+    background:
+        radial-gradient(900px 520px at 40% 0%, rgba(11, 27, 51, 0.10), transparent 60%),
+        radial-gradient(820px 480px at 90% 10%, rgba(214, 31, 42, 0.10), transparent 62%),
+        repeating-linear-gradient(135deg, rgba(2,6,23,0.035) 0 1px, transparent 1px 18px),
+        repeating-linear-gradient(45deg, rgba(2,6,23,0.025) 0 1px, transparent 1px 18px),
+        linear-gradient(180deg, rgba(255,255,255,0.82), rgba(246,247,251,1));
+}
+
+.historia-hero {
+    padding: 10px 0 14px 0;
+    text-align: center;
+}
+
+.historia-hero-title {
+    margin: 0;
+    font-weight: 1000;
+    text-transform: uppercase;
+    font-style: italic;
+    letter-spacing: -0.6px;
+    color: var(--navy);
+    font-size: 34px;
+}
+
+.historia-hero-desc {
+    margin: 10px auto 0 auto;
+    max-width: 44ch;
+    color: rgba(15,23,42,0.64);
+    line-height: 1.65;
+    font-size: 14.5px;
+}
+
+.historia-divider {
+    margin: 14px 0 18px 0;
+    height: 1px;
+    width: 100%;
+    background: rgba(2,6,23,0.08);
+}
+
+.historia-section-title {
+    text-align: center;
+    font-weight: 1000;
+    text-transform: uppercase;
+    font-style: italic;
+    letter-spacing: -0.4px;
+    color: var(--navy);
+    font-size: 22px;
+    margin: 0;
+}
+
+.historia-grid-3 {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.historia-timeline {
+    margin-top: 14px;
+    border: 1px solid rgba(2,6,23,0.10);
+    background: rgba(255,255,255,0.92);
+    border-radius: 16px;
+    box-shadow: 0 18px 38px rgba(0,0,0,0.10);
+    overflow: hidden;
+}
+
+.historia-timeline-item {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 12px;
+    padding: 12px;
+    border-top: 1px solid rgba(2,6,23,0.08);
+}
+
+.historia-timeline-item:first-child {
+    border-top: none;
+}
+
+.historia-year {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 10px;
+}
+
+.historia-year .y {
+    font-weight: 1000;
+    color: rgba(15,23,42,0.86);
+    font-size: 14px;
+}
+
+.historia-year .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(214,31,42,0.95);
+    box-shadow: 0 10px 18px rgba(214,31,42,0.22);
+}
+
+.historia-year .line {
+    width: 2px;
+    height: 100%;
+    min-height: 24px;
+    background: rgba(2,6,23,0.10);
+    border-radius: 999px;
+}
+
+.historia-timeline-item:last-child .historia-year .line {
+    display: none;
+}
+
+.historia-event .t {
+    margin: 0;
+    font-weight: 1000;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-size: 13px;
+}
+
+.historia-event .d {
+    margin-top: 8px;
+    color: rgba(15,23,42,0.62);
+    line-height: 1.55;
+    font-size: 13px;
+}
+
+.historia-mini {
+    border: 1px solid rgba(2,6,23,0.10);
+    background: rgba(255,255,255,0.92);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 18px 38px rgba(0,0,0,0.10);
+    text-align: center;
+}
+
+.historia-mini h4 {
+    margin: 0;
+    font-weight: 1000;
+    color: rgba(15,23,42,0.86);
+    font-size: 14px;
+}
+
+.historia-mini p {
+    margin: 8px 0 0 0;
+    color: rgba(15,23,42,0.62);
+    line-height: 1.5;
+    font-size: 12.5px;
+}
+
+.drawer-content-wrap {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    display: grid;
+    gap: 18px;
+}
+
+.drawer-summary-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+    gap: 16px;
+    align-items: stretch;
+}
+
+.drawer-summary-card,
+.drawer-quick-card,
+.drawer-section-block {
+    border: 1px solid rgba(2,6,23,0.08);
+    background: rgba(255,255,255,0.86);
+    border-radius: 22px;
+    box-shadow: 0 18px 42px rgba(2,6,23,0.08);
+}
+
+.drawer-summary-card,
+.drawer-quick-card {
+    padding: 22px;
+}
+
+.drawer-summary-card .historia-hero {
+    padding: 0;
+    text-align: left;
+}
+
+.drawer-summary-card .historia-hero-desc {
+    margin: 10px 0 0 0;
+    max-width: none;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.drawer-eyebrow {
+    margin: 0;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.drawer-lead {
+    margin: 8px 0 0 0;
+    color: var(--navy);
+    font-size: 28px;
+    line-height: 1.05;
+    font-weight: 1000;
+    letter-spacing: -0.7px;
+}
+
+.drawer-quick-title {
+    margin: 0 0 12px 0;
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 1000;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.drawer-points {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.drawer-points li {
+    position: relative;
+    padding-left: 16px;
+    color: rgba(15,23,42,0.70);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.drawer-points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(232,69,60,0.12);
+}
+
+.drawer-section-block {
+    padding: 18px;
+}
+
+.drawer-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.drawer-section-copy {
+    color: rgba(15,23,42,0.62);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.drawer-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.drawer-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(232,69,60,0.16);
+    background: rgba(255,250,243,0.9);
+    color: rgba(15,23,42,0.72);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.drawer-content-wrap .contact-card {
+    margin: 0;
+}
+
+.login-panel {
+    width: 100%;
+}
+
+.comp-section {
+    padding: 38px 0 28px 0;
+    background:
+        radial-gradient(900px 520px at 50% 0%, rgba(11, 27, 51, 0.12), transparent 60%),
+        radial-gradient(820px 480px at 80% 10%, rgba(214, 31, 42, 0.12), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,0.6), rgba(246,247,251,1));
+    border-top: 1px solid rgba(2,6,23,0.06);
+    border-bottom: 1px solid rgba(2,6,23,0.06);
+}
+
+.comp-title {
+    text-align: center;
+    font-weight: 1000;
+    text-transform: uppercase;
+    font-style: italic;
+    letter-spacing: -0.6px;
+    color: var(--navy);
+    font-size: 28px;
+    margin: 0;
+}
+
+.comp-track {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    overflow: hidden;
+    padding: 10px 0 8px 0;
+}
+
+.comp-item {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+}
+
+.comp-month-top {
+    text-align: center;
+    font-weight: 900;
+    color: rgba(15,23,42,0.70);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.comp-card {
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.92);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    height: 360px;
+    cursor: zoom-in;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.comp-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 24px 56px rgba(2,6,23,0.16);
+}
+
+.comp-whenwhere {
+    text-align: center;
+    color: rgba(15,23,42,0.62);
+    font-size: 12.5px;
+    line-height: 1.35;
+    padding: 0 6px;
+}
+
+.comp-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.image-lightbox.is-open {
+    display: flex;
+}
+
+.image-lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.76);
+    backdrop-filter: blur(10px);
+}
+
+.image-lightbox-dialog {
+    position: relative;
+    max-width: min(92vw, 980px);
+    max-height: 88vh;
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+}
+
+.image-lightbox-img {
+    max-width: 100%;
+    max-height: calc(88vh - 40px);
+    display: block;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.38);
+    background: rgba(255,255,255,0.04);
+}
+
+.image-lightbox-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.image-lightbox-close:hover {
+    background: rgba(255,255,255,0.22);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.site-footer {
+    position: relative;
+    background:
+        radial-gradient(900px 360px at 10% 0%, rgba(214, 31, 42, 0.14), transparent 55%),
+        linear-gradient(90deg, #1a212b, #202833 48%, #18212c);
+    color: #f3f4f6;
+    overflow: hidden;
+}
+
+.site-footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), transparent 40%);
+    pointer-events: none;
+}
+
+.site-footer-main {
+    position: relative;
+    z-index: 1;
+    padding: 26px 0 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.site-footer-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 0.8fr 100px;
+    gap: 24px;
+    align-items: center;
+}
+
+.site-footer-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.site-footer-logo {
+    width: min(180px, 100%);
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 10px 24px rgba(0,0,0,0.25));
+}
+
+.site-footer-title,
+.site-footer-social-title {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.site-footer-copy {
+    margin-top: 8px;
+    color: rgba(230, 232, 238, 0.72);
+    font-size: 13px;
+    line-height: 1.45;
+    max-width: 34ch;
+}
+
+.site-footer-social-list {
+    margin-top: 8px;
+    display: grid;
+    gap: 6px;
+}
+
+.site-footer-social-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(230, 232, 238, 0.78);
+    font-size: 13px;
+}
+
+.site-footer-social-item i {
+    color: var(--accent);
+    width: 14px;
+    text-align: center;
+}
+
+.site-footer-mark {
+    justify-self: end;
+    width: 54px;
+    height: 54px;
+    position: relative;
+    transform: rotate(45deg);
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.82), rgba(255,255,255,0.36));
+    box-shadow: 0 18px 34px rgba(0,0,0,0.18);
+}
+
+.site-footer-mark::before,
+.site-footer-mark::after {
+    content: "";
+    position: absolute;
+    background: rgba(255,255,255,0.88);
+    border-radius: 999px;
+}
+
+.site-footer-mark::before {
+    top: 50%;
+    left: 10px;
+    right: 10px;
+    height: 2px;
+    transform: translateY(-50%);
+}
+
+.site-footer-mark::after {
+    left: 50%;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    transform: translateX(-50%);
+}
+
+.site-footer-bottom {
+    position: relative;
+    z-index: 1;
+    background: rgba(0,0,0,0.18);
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.site-footer-bottom-inner {
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    color: rgba(230, 232, 238, 0.62);
+    font-size: 11px;
+}
+
+.site-footer-bottom-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.site-footer-bottom-links a {
+    color: rgba(230, 232, 238, 0.62);
+}
+
+.site-footer-bottom-links a:hover {
+    color: #ffffff;
+}
+
+@keyframes floatShape {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(0, -18px, 0) scale(1.06); }
+}
+
+@keyframes heroBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+
+.historia-content {
+    display: none;
+}
+
+#filosofia {
+    display: none;
+}
+
+@media (max-width: 980px) {
+    .hero-grid,
+    .philo-grid {
+        grid-template-columns: 1fr;
+    }
+    .pillrow,
+    .disciplinas,
+    .pricing {
+        grid-template-columns: 1fr;
+    }
+    .instructores-grid { grid-template-columns: 1fr; gap: 34px; }
+    .contact-grid {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .nav-links { display: none; }
+    .hero-title { font-size: 40px; }
+    .hero-carousel-wide { height: clamp(260px, 44vh, 440px); }
+    .hero-below-inner { grid-template-columns: 1fr; }
+    .hero-divider { display: none; }
+    .hero-side { padding-left: 0; }
+    .comp-track { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .login-panel { grid-template-columns: 1fr; }
+    .login-left { border-right: none; border-bottom: 1px solid rgba(2, 6, 23, 0.08); }
+    .login-headline { font-size: 36px; }
+    .login-modal-close { top: -48px; }
+    .historia-grid-3 { grid-template-columns: 1fr; }
+    .drawer-summary-grid { grid-template-columns: 1fr; }
+    .inscripcion-grid-2 { grid-template-columns: 1fr; }
+    .codigo-summary { grid-template-columns: 1fr; }
+    .upload-grid { grid-template-columns: 1fr; }
+    .inscripcion-intro { grid-template-columns: 1fr; }
+    .inscripcion-title { font-size: 32px; }
+    .nav-logo { height: 30px; }
+    .hero-logo { width: min(360px, 86vw); }
+    .nav-actions { display: none; }
+    .site-footer-grid { grid-template-columns: 1fr 1fr; }
+    .site-footer-mark { justify-self: start; }
+}
+
+@media (max-width: 640px) {
+    .site-footer-main { padding: 22px 0 16px; }
+    .site-footer-grid { grid-template-columns: 1fr; gap: 18px; text-align: center; }
+    .site-footer-brand { justify-content: center; }
+    .site-footer-copy { max-width: none; }
+    .site-footer-social-list { justify-items: center; }
+    .site-footer-mark { justify-self: center; }
+    .site-footer-bottom-inner { flex-direction: column; justify-content: center; padding: 10px 0; }
+}
+
+</style>
+</head>
+
+<body>
+<header class="nav">
+    <div class="nav-inner">
+        <div class="nav-brand">
+            <img class="nav-logo" src="../public/assets/img/arzariosclublog.png" alt="Club Deportivo">
+            <div class="nav-title sr-only">CLUB DEPORTIVO</div>
+        </div>
+        <nav class="nav-links" aria-label="Secciones">
+            <a href="#inicio" data-nav-key="inicio">Inicio</a>
+            <div class="nav-dd" id="nosotrosMenu">
+                <button class="nav-dd-btn" type="button" id="nosotrosToggle" data-nav-key="nosotros" aria-haspopup="true" aria-expanded="false">
+                    Sobre nosotros <span class="nav-dd-caret" aria-hidden="true"></span>
+                </button>
+                <div class="nav-dd-menu" role="menu" aria-label="Nosotros">
+                    <a class="nav-dd-item" href="#" data-open-historia="1" role="menuitem">
+                        Historia <span class="k">Panel</span>
+                    </a>
+                    <a class="nav-dd-item" href="#" data-open-vision="1" role="menuitem">
+                        Visión <span class="k">Panel</span>
+                    </a>
+                    <a class="nav-dd-item" href="#" data-open-mision="1" role="menuitem">
+                        Misión <span class="k">Panel</span>
+                    </a>
+                </div>
+            </div>
+            <a href="#" data-open-filosofia="1" data-nav-key="filosofia">Nuestra filosofía</a>
+            <a href="#" data-open-inscripcion="1" data-nav-key="inscripcion">Inscripción</a>
+            <a href="#contacto" data-nav-key="contacto">Contacto</a>
+        </nav>
+        <div class="nav-actions">
+            <a class="btn btn-outline" href="#" data-open-codigo="1">Registrarse</a>
+            <a class="btn btn-primary" href="#" data-open-login="1">Iniciar sesión</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-media hero-carousel hero-carousel-wide" id="heroCarousel" aria-label="Galería del club"></div>
+            <div class="hero-below">
+                <div class="hero-below-inner">
+                    <div class="hero-below-copy">
+                        <div class="hero-kicker">CLUB DEPORTIVO</div>
+                        <img class="hero-logo" src="../public/assets/img/arzariosclublog.png" alt="Stick Skate">
+                        <h1 class="hero-title sr-only">Stick <span class="accent">Skate</span></h1>
+                        <div class="hero-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Club deportivo · <span class="city">Fusagasugá</span></div>
+                        <div class="hero-sub">
+                            La evolución del entrenamiento comienza aquí. Programas diseñados para mejorar técnica, rendimiento y disciplina, con acompañamiento profesional.
+                        </div>
+                        <div class="hero-actions">
+                            <a class="btn btn-primary" href="#" data-open-inscripcion="1">Forma parte del club</a>
+                            <a class="btn btn-outline" href="#" data-open-codigo="1">Registrarse</a>
+                            <a class="btn btn-outline" href="#disciplinas">Ver disciplinas</a>
+                        </div>
+                    </div>
+                    <div class="hero-divider" aria-hidden="true"></div>
+                    <div class="hero-side">
+                        <h2 class="hero-side-title">Entrena con nosotros</h2>
+                        <ul class="hero-feature-list">
+                            <li>Clases grupales y personales</li>
+                            <li>Entrenamiento físico y técnico</li>
+                            <li>Iniciación, avanzado y adultos</li>
+                            <li>Participación en eventos departamentales</li>
+                        </ul>
+                        <div class="hero-below-actions">
+                            <a class="btn btn-primary" href="#contacto">Contactar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-scroll reveal">
+                <button class="hero-scroll-btn" type="button" id="heroScrollBtn" aria-label="Bajar a la siguiente sección">
+                    <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section reveal" id="filosofia">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2 class="h2">Nuestra filosofía</h2>
+                    <p class="p">Más que un deporte, una disciplina. Entrenamos técnica y mentalidad para lograr precisión y consistencia.</p>
+                </div>
+            </div>
+            <div class="philo-grid">
+                <div class="card pad">
+                    <div style="font-weight:1000; color: var(--navy); text-transform: uppercase; letter-spacing:0.4px; font-size:14px;">Más que un deporte, una ciencia</div>
+                    <p class="p" style="margin-top:10px;">
+                        Nuestra metodología combina fundamentos técnicos, preparación física y acompañamiento para construir deportistas completos.
+                    </p>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="n">13+</div>
+                            <div class="t">Años de experiencia</div>
+                        </div>
+                        <div class="stat">
+                            <div class="n">500+</div>
+                            <div class="t">Miembros del club</div>
+                        </div>
+                    </div>
+                    <div class="pillrow">
+                        <div class="pillcard">
+                            <h4>Velocidad pura</h4>
+                            <p>Entrenamientos enfocados en explosividad y ritmos competitivos.</p>
+                        </div>
+                        <div class="pillcard">
+                            <h4>Técnica de élite</h4>
+                            <p>Perfeccionamiento del control corporal y eficiencia del movimiento.</p>
+                        </div>
+                        <div class="pillcard">
+                            <h4>Comunidad</h4>
+                            <p>Un entorno de crecimiento colectivo y apoyo entre deportistas.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" style="overflow:hidden;">
+                    <div style="height:100%; min-height: 320px; background: radial-gradient(320px 220px at 50% 30%, rgba(255,255,255,0.22), transparent 55%), linear-gradient(180deg, rgba(2,6,23,0.86), rgba(2,6,23,0.30));"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section reveal" id="disciplinas">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <div class="hero-kicker" style="margin-bottom:8px;">¿Qué ofrecemos?</div>
+                    <h2 class="h2" style="text-transform:none; font-style:normal; letter-spacing:-0.8px;">Todo lo que necesitas para crecer</h2>
+                    <p class="p">Programas pensados para que cada deportista avance con estructura, acompañamiento y objetivos claros.</p>
+                </div>
+                <a class="btn btn-outline" href="#contacto">Ver todo</a>
+            </div>
+            <div class="disciplinas">
+                <div class="offer-card">
+                    <div class="offer-icon"><i class="fa-solid fa-trophy"></i></div>
+                    <div class="offer-index">01</div>
+                    <h3 class="offer-title">Competencias</h3>
+                    <div class="offer-desc">Participación en torneos regionales y eventos donde el deportista vive el proceso competitivo con acompañamiento.</div>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="offer-index">02</div>
+                    <h3 class="offer-title">Grupos por nivel</h3>
+                    <div class="offer-desc">Iniciación, intermedio y avanzado con planes progresivos para entrenar según la etapa de cada alumno.</div>
+                </div>
+                <div class="offer-card is-accent">
+                    <div class="offer-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <div class="offer-index">03</div>
+                    <h3 class="offer-title">Entrenadores certificados</h3>
+                    <div class="offer-desc">Formadores con experiencia, metodología estructurada y seguimiento constante durante todo el proceso.</div>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <div class="offer-index">04</div>
+                    <h3 class="offer-title">Acompañamiento integral</h3>
+                    <div class="offer-desc">Trabajo técnico, físico y motivacional para mejorar rendimiento, disciplina y confianza en cada entrenamiento.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section instructores-section reveal" id="instructores">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2 class="h2">Instructores</h2>
+                    <p class="p">Conoce a nuestro equipo: técnica, preparación física y acompañamiento para cada nivel.</p>
+                </div>
+            </div>
+            <div class="instructores-grid">
+                <div class="instructor-card">
+                    <div class="instructor-photo">
+                        <img src="../public/assets/img/slide-2.jpg" alt="Instructor 1">
+                    </div>
+                    <div class="instructor-body">
+                        <h3 class="instructor-name">Nombre del instructor</h3>
+                        <div class="instructor-spec">Entrenadora personal</div>
+                    </div>
+                </div>
+                <div class="instructor-card">
+                    <div class="instructor-photo">
+                        <img src="../public/assets/img/slide-3.jpg" alt="Instructor 2">
+                    </div>
+                    <div class="instructor-body">
+                        <h3 class="instructor-name">Nombre del instructor</h3>
+                        <div class="instructor-spec">Entrenadora personal</div>
+                    </div>
+                </div>
+                <div class="instructor-card">
+                    <div class="instructor-photo">
+                        <img src="../public/assets/img/hero.jpg" alt="Instructor 3">
+                    </div>
+                    <div class="instructor-body">
+                        <h3 class="instructor-name">Nombre del instructor</h3>
+                        <div class="instructor-spec">Entrenador personal</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="comp-section reveal" id="competencias">
+        <div class="container">
+            <h2 class="comp-title">Próximas competencias 2026</h2>
+            <div id="compTrack" class="comp-track" aria-label="Próximas competencias"></div>
+        </div>
+    </section>
+
+    <section class="section contact-section reveal" id="contacto">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2 class="h2">Contacto</h2>
+                    <p class="p">Si te quieres inscribir, escríbenos por WhatsApp o correo. También puedes agendar una visita.</p>
+                </div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h4>Inscripción</h4>
+                    <p>
+                        <strong>WhatsApp:</strong> +57 313 3662515<br>
+                        <strong>Correo:</strong> contacto@clubdeportivo.com<br>
+                        <strong>Facebook:</strong> facebook.com/share/16Y7zMZY77
+                    </p>
+                    <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+                        <a class="btn btn-primary" href="https://wa.me/573133662515" target="_blank" rel="noreferrer">WhatsApp</a>
+                        <a class="btn btn-outline" href="mailto:contacto@clubdeportivo.com">Enviar correo</a>
+                        <a class="btn btn-outline" href="https://facebook.com/share/16Y7zMZY77/?mibextid=wwXlfr" target="_blank" rel="noreferrer">Facebook</a>
+                    </div>
+                </div>
+                <div class="contact-card" id="horarios">
+                    <h4>Ubicación y horarios</h4>
+                    <p><strong>Dirección:</strong> Calle 00 #00-00<br><strong>Horario:</strong> Lun–Sáb · 6:00 AM – 8:00 PM</p>
+                    <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+                        <a class="btn btn-primary" href="#" data-open-login="1">Iniciar sesión</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer-main">
+        <div class="container site-footer-grid">
+            <div class="site-footer-brand">
+                <img class="site-footer-logo" src="../public/assets/img/arzariosclublog.png" alt="Stick Skate">
+            </div>
+            <div>
+                <div class="site-footer-title">STICK SKATE</div>
+                <div class="site-footer-copy">Formamos deportistas con disciplina, tecnica y acompanamiento profesional para crecer dentro y fuera de la pista.</div>
+            </div>
+            <div>
+                <div class="site-footer-social-title">SOCIAL:</div>
+                <div class="site-footer-social-list">
+                    <div class="site-footer-social-item"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i> @StickSkate</div>
+                    <div class="site-footer-social-item"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @stickincident</div>
+                </div>
+            </div>
+            <div class="site-footer-mark" aria-hidden="true"></div>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <div class="container site-footer-bottom-inner">
+            <div>Club deportivo - Stick Skate</div>
+            <div class="site-footer-bottom-links">
+                <a href="#contacto">Contacto</a>
+                <a href="#" data-open-inscripcion="1">Inscripcion</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/573133662515?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20inscripci%C3%B3n." target="_blank" rel="noreferrer">
+    <span>Chat</span>
+    <span class="icon" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span>
+</a>
+
+<div class="image-lightbox" id="imageLightbox" aria-hidden="true">
+    <div class="image-lightbox-backdrop" data-close-lightbox="1"></div>
+    <div class="image-lightbox-dialog" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+        <button class="image-lightbox-close" type="button" data-close-lightbox="1" aria-label="Cerrar">×</button>
+        <img class="image-lightbox-img" id="imageLightboxImg" src="" alt="">
+    </div>
+</div>
+
+<div class="historia-drawer" id="historiaDrawer" aria-hidden="true">
+    <div class="historia-drawer-backdrop" data-close-historia="1"></div>
+    <div class="historia-drawer-panel" role="dialog" aria-modal="true" aria-label="Historia del club">
+        <div class="historia-drawer-head">
+            <div>
+                <h3 class="historia-drawer-title">Historia</h3>
+            </div>
+            <button class="historia-drawer-close" type="button" data-close-historia="1" aria-label="Cerrar">×</button>
+        </div>
+        <div class="historia-drawer-body">
+            <div class="drawer-content-wrap">
+                <div class="drawer-summary-grid">
+                    <div class="drawer-summary-card">
+                        <p class="drawer-eyebrow">Quienes somos</p>
+                        <div class="historia-hero">
+                            <div class="drawer-lead">Formamos deportistas con tecnica, disciplina y acompanamiento.</div>
+                            <div class="historia-hero-desc">
+                                Somos un club enfocado en formar deportistas con valores, disciplina y acompanamiento. Nacimos con la idea de construir procesos claros para que cada integrante avance con tecnica, preparacion fisica y mentalidad.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="drawer-quick-card">
+                        <h4 class="drawer-quick-title">Puntos clave</h4>
+                        <ul class="drawer-points">
+                            <li>Entrenamiento por niveles y objetivos.</li>
+                            <li>Seguimiento cercano durante el proceso.</li>
+                            <li>Comunidad segura para deportistas y familias.</li>
+                        </ul>
+                        <div class="drawer-chip-row">
+                            <span class="drawer-chip">Tecnica</span>
+                            <span class="drawer-chip">Disciplina</span>
+                            <span class="drawer-chip">Comunidad</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="drawer-section-block">
+                    <div class="drawer-section-head">
+                        <h3 class="historia-section-title">Hitos</h3>
+                    </div>
+                    <p class="drawer-section-copy">Estos son algunos momentos que han marcado el crecimiento del club.</p>
+                    <div class="historia-timeline" role="list">
+                        <div class="historia-timeline-item" role="listitem">
+                            <div class="historia-year">
+                                <div class="y">2013</div>
+                                <div class="dot" aria-hidden="true"></div>
+                                <div class="line" aria-hidden="true"></div>
+                            </div>
+                            <div class="historia-event">
+                                <div class="t">Inicio del proceso</div>
+                                <div class="d">Arrancamos con entrenamientos base, enfoque en tecnica y disciplina, construyendo la cultura del club desde lo esencial.</div>
+                            </div>
+                        </div>
+                        <div class="historia-timeline-item" role="listitem">
+                            <div class="historia-year">
+                                <div class="y">2018</div>
+                                <div class="dot" aria-hidden="true"></div>
+                                <div class="line" aria-hidden="true"></div>
+                            </div>
+                            <div class="historia-event">
+                                <div class="t">Crecimiento por niveles</div>
+                                <div class="d">Organizamos planes por niveles, seguimiento de progreso y acompanamiento para avanzar con objetivos claros.</div>
+                            </div>
+                        </div>
+                        <div class="historia-timeline-item" role="listitem">
+                            <div class="historia-year">
+                                <div class="y">2022</div>
+                                <div class="dot" aria-hidden="true"></div>
+                                <div class="line" aria-hidden="true"></div>
+                            </div>
+                            <div class="historia-event">
+                                <div class="t">Participacion en eventos</div>
+                                <div class="d">Fortalecimos la preparacion competitiva y el acompanamiento para participar en eventos departamentales.</div>
+                            </div>
+                        </div>
+                        <div class="historia-timeline-item" role="listitem">
+                            <div class="historia-year">
+                                <div class="y">2026</div>
+                                <div class="dot" aria-hidden="true"></div>
+                                <div class="line" aria-hidden="true"></div>
+                            </div>
+                            <div class="historia-event">
+                                <div class="t">Gestion y comunidad</div>
+                                <div class="d">Consolidamos la comunidad y mejoramos la organizacion para brindar una experiencia mas clara y profesional.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="drawer-section-block">
+                    <div class="drawer-section-head">
+                        <h3 class="historia-section-title">Lo que nos define</h3>
+                    </div>
+                    <p class="drawer-section-copy">Trabajamos con una base clara para que el proceso del alumno sea constante y medible.</p>
+                    <div class="historia-grid-3">
+                        <div class="historia-mini">
+                            <h4>Disciplina</h4>
+                            <p>Constancia y habitos. El progreso se construye entrenamiento tras entrenamiento.</p>
+                        </div>
+                        <div class="historia-mini">
+                            <h4>Tecnica</h4>
+                            <p>Correcciones claras para mejorar control, precision y rendimiento en cada etapa.</p>
+                        </div>
+                        <div class="historia-mini">
+                            <h4>Comunidad</h4>
+                            <p>Un entorno seguro, motivador y profesional para crecer en equipo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <h4>Quieres inscribirte?</h4>
+                    <p>Escribenos por WhatsApp y te contamos horarios, niveles disponibles y como empezar.</p>
+                    <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+                        <a class="btn btn-primary" href="https://wa.me/573133662515?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20inscripci%C3%B3n." target="_blank" rel="noreferrer">WhatsApp</a>
+                        <a class="btn btn-outline" href="#contacto" data-close-historia="1">Ver contacto</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="historia-drawer" id="visionDrawer" aria-hidden="true">
+    <div class="historia-drawer-backdrop" data-close-vision="1"></div>
+    <div class="historia-drawer-panel" role="dialog" aria-modal="true" aria-label="Visión del club">
+        <div class="historia-drawer-head">
+            <div>
+                <h3 class="historia-drawer-title">Visión</h3>
+            </div>
+            <button class="historia-drawer-close" type="button" data-close-vision="1" aria-label="Cerrar">×</button>
+        </div>
+        <div class="historia-drawer-body">
+            <div class="drawer-content-wrap">
+                <div class="drawer-summary-grid">
+                    <div class="drawer-summary-card">
+                        <p class="drawer-eyebrow">Hacia donde vamos</p>
+                        <div class="historia-hero">
+                            <div class="drawer-lead">Queremos ser un referente en formacion deportiva.</div>
+                            <div class="historia-hero-desc">
+                                Buscamos destacarnos por disciplina, tecnica y acompanamiento, construyendo una comunidad que compite con valores y proyecta a cada deportista con claridad.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="drawer-quick-card">
+                        <h4 class="drawer-quick-title">Enfoque</h4>
+                        <ul class="drawer-points">
+                            <li>Procesos claros de mejora tecnica y fisica.</li>
+                            <li>Mayor proyeccion competitiva para el club.</li>
+                            <li>Una comunidad reconocida por su formacion integral.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="drawer-section-block">
+                    <div class="drawer-section-head">
+                        <h3 class="historia-section-title">Lo que buscamos</h3>
+                    </div>
+                    <p class="drawer-section-copy">La vision del club se apoya en tres frentes que orientan cada entrenamiento.</p>
+                    <div class="historia-grid-3">
+                        <div class="historia-mini">
+                            <h4>Excelencia</h4>
+                            <p>Mejorar cada detalle: tecnica, rendimiento y habitos.</p>
+                        </div>
+                        <div class="historia-mini">
+                            <h4>Proyeccion</h4>
+                            <p>Impulsar participacion en eventos y metas competitivas reales.</p>
+                        </div>
+                        <div class="historia-mini">
+                            <h4>Formacion</h4>
+                            <p>Crear deportistas completos con mentalidad, valores y constancia.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <h4>Quieres entrenar con nosotros?</h4>
+                    <p>Escribenos por WhatsApp y te orientamos segun el nivel o el objetivo que tengas.</p>
+                    <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+                        <a class="btn btn-primary" href="https://wa.me/573133662515?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20inscripci%C3%B3n." target="_blank" rel="noreferrer">WhatsApp</a>
+                        <a class="btn btn-outline" href="#contacto" data-close-vision="1">Ver contacto</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="historia-drawer" id="misionDrawer" aria-hidden="true">
+    <div class="historia-drawer-backdrop" data-close-mision="1"></div>
+    <div class="historia-drawer-panel" role="dialog" aria-modal="true" aria-label="Misión del club">
+        <div class="historia-drawer-head">
+            <div>
+                <h3 class="historia-drawer-title">Misión</h3>
+            </div>
+            <button class="historia-drawer-close" type="button" data-close-mision="1" aria-label="Cerrar">×</button>
+        </div>
+        <div class="historia-drawer-body">
+            <div class="drawer-content-wrap">
+                <div class="drawer-summary-grid">
+                    <div class="drawer-summary-card">
+                        <p class="drawer-eyebrow">Nuestra mision</p>
+                        <div class="historia-hero">
+                            <div class="drawer-lead">Guiamos procesos deportivos con estructura y acompanamiento.</div>
+                            <div class="historia-hero-desc">
+                                Formamos deportistas con entrenamientos organizados por niveles, fortaleciendo tecnica, condicion fisica y mentalidad en un ambiente seguro, motivador y profesional.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="drawer-quick-card">
+                        <h4 class="drawer-quick-title">Base de trabajo</h4>
+                        <ul class="drawer-points">
+                            <li>Entrenamiento segun la etapa del alumno.</li>
+                            <li>Seguimiento para medir progreso.</li>
+                            <li>Acompanamiento constante dentro y fuera de clase.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="drawer-section-block">
+                    <div class="drawer-section-head">
+                        <h3 class="historia-section-title">Como lo hacemos</h3>
+                    </div>
+                    <p class="drawer-section-copy">Estos pasos resumen la forma en que trabajamos con cada deportista.</p>
+                    <div class="historia-timeline" role="list">
+                        <div class="historia-timeline-item" role="listitem">
+                            <div class="historia-year">
+                                <div class="y">01</div>
+                                <div class="dot" aria-hidden="true"></div>
+                                <div class="line" aria-hidden="true"></div>
+                            </div>
+                            <div class="historia-event">
+                                <div class="t">Plan por nivel</div>
+                                <div class="d">Entrenamiento adaptado a iniciacion, intermedio y avanzado.</div>
+                            </div>
+                        </div>
+                        <div class="historia-timeline-item" role="listitem">
+                            <div class="historia-year">
+                                <div class="y">02</div>
+                                <div class="dot" aria-hidden="true"></div>
+                                <div class="line" aria-hidden="true"></div>
+                            </div>
+                            <div class="historia-event">
+                                <div class="t">Seguimiento</div>
+                                <div class="d">Medicion de progreso y correcciones claras para mejorar consistencia.</div>
+                            </div>
+                        </div>
+                        <div class="historia-timeline-item" role="listitem">
+                            <div class="historia-year">
+                                <div class="y">03</div>
+                                <div class="dot" aria-hidden="true"></div>
+                                <div class="line" aria-hidden="true"></div>
+                            </div>
+                            <div class="historia-event">
+                                <div class="t">Comunidad</div>
+                                <div class="d">Acompanamiento y un entorno seguro para crecer en equipo.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <h4>Inscripcion</h4>
+                    <p>Para iniciar, escribenos y te damos horarios, niveles y cupos disponibles.</p>
+                    <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+                        <a class="btn btn-primary" href="https://wa.me/573133662515?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20inscripci%C3%B3n." target="_blank" rel="noreferrer">WhatsApp</a>
+                        <a class="btn btn-outline" href="#contacto" data-close-mision="1">Ver contacto</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="historia-drawer" id="filosofiaDrawer" aria-hidden="true">
+    <div class="historia-drawer-backdrop" data-close-filosofia="1"></div>
+    <div class="historia-drawer-panel" role="dialog" aria-modal="true" aria-label="Nuestra filosofía">
+        <div class="historia-drawer-head">
+            <div>
+                <h3 class="historia-drawer-title">Nuestra filosofía</h3>
+            </div>
+            <button class="historia-drawer-close" type="button" data-close-filosofia="1" aria-label="Cerrar">×</button>
+        </div>
+        <div class="historia-drawer-body">
+            <div class="drawer-content-wrap">
+                <div class="drawer-summary-grid">
+                    <div class="drawer-summary-card">
+                        <p class="drawer-eyebrow">Nuestra filosofia</p>
+                        <div class="historia-hero">
+                            <div class="drawer-lead">Entrenamos tecnica, mentalidad y constancia.</div>
+                            <div class="historia-hero-desc">
+                                Mas que un deporte, entendemos el proceso como una disciplina. Buscamos precision, consistencia y acompanamiento para formar deportistas completos.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="drawer-quick-card">
+                        <h4 class="drawer-quick-title">Principios</h4>
+                        <ul class="drawer-points">
+                            <li>Metodo claro para avanzar paso a paso.</li>
+                            <li>Correcciones tecnicas con seguimiento.</li>
+                            <li>Trabajo en equipo con enfoque formativo.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="drawer-section-block">
+                    <div class="drawer-section-head">
+                        <h3 class="historia-section-title">Como entrenamos</h3>
+                    </div>
+                    <p class="drawer-section-copy">La metodologia combina fundamentos tecnicos, preparacion fisica y acompanamiento constante.</p>
+                    <div class="philo-grid">
+                        <div class="card pad">
+                            <div style="font-weight:1000; color: var(--navy); text-transform: uppercase; letter-spacing:0.4px; font-size:14px;">Mas que un deporte, una ciencia</div>
+                            <p class="p" style="margin-top:10px;">
+                                Nuestra metodologia combina fundamentos tecnicos, preparacion fisica y acompanamiento para construir deportistas completos.
+                            </p>
+                            <div class="stats">
+                                <div class="stat">
+                                    <div class="n">13+</div>
+                                    <div class="t">Anios de experiencia</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="n">500+</div>
+                                    <div class="t">Miembros del club</div>
+                                </div>
+                            </div>
+                            <div class="pillrow">
+                                <div class="pillcard">
+                                    <h4>Disciplina diaria</h4>
+                                    <p>Habitos claros para progresar con constancia en cada entrenamiento.</p>
+                                </div>
+                                <div class="pillcard">
+                                    <h4>Tecnica de elite</h4>
+                                    <p>Perfeccionamiento del control corporal y eficiencia del movimiento.</p>
+                                </div>
+                                <div class="pillcard">
+                                    <h4>Comunidad</h4>
+                                    <p>Un entorno de crecimiento colectivo y apoyo entre deportistas.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card" style="overflow:hidden;">
+                            <div style="height:100%; min-height: 320px; background: radial-gradient(320px 220px at 50% 30%, rgba(255,255,255,0.22), transparent 55%), linear-gradient(180deg, rgba(2,6,23,0.86), rgba(2,6,23,0.30));"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <h4>Te interesa entrenar?</h4>
+                    <p>Revisa los programas o escribenos por WhatsApp para orientarte mejor.</p>
+                    <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+                        <a class="btn btn-outline" href="#disciplinas" data-close-filosofia="1">Ver disciplinas</a>
+                        <a class="btn btn-primary" href="https://wa.me/573133662515?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20inscripci%C3%B3n." target="_blank" rel="noreferrer">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="historia-drawer" id="inscripcionDrawer" aria-hidden="true">
+    <div class="historia-drawer-backdrop" data-close-inscripcion="1"></div>
+    <div class="historia-drawer-panel" role="dialog" aria-modal="true" aria-label="Inscripciones">
+        <div class="historia-drawer-head">
+            <div>
+                <h3 class="historia-drawer-title">Inscripciones</h3>
+            </div>
+            <button class="historia-drawer-close" type="button" data-close-inscripcion="1" aria-label="Cerrar">×</button>
+        </div>
+        <div class="historia-drawer-body">
+            <div class="drawer-content-wrap">
+                <div class="drawer-summary-grid">
+                    <div class="drawer-summary-card">
+                        <p class="drawer-eyebrow">Inscripcion</p>
+                        <div class="historia-hero">
+                            <div class="drawer-lead">Queremos que el proceso para inscribirte sea claro y rapido.</div>
+                            <div class="historia-hero-desc">
+                                Si necesitas informacion sobre horarios, niveles o cupos, dejanos tus datos y te responderemos lo mas pronto posible.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="drawer-section-block">
+                    <div class="inscripcion-wrap" style="margin-top:0;">
+                        <div class="inscripcion-intro" style="margin-bottom: 6px;">
+                            <div>
+                                <h3 class="inscripcion-kicker" style="font-size:24px;">Gracias por su visita</h3>
+                                <div class="inscripcion-line"></div>
+                            </div>
+                            <div class="inscripcion-copy" style="font-size:14px; line-height:1.6;">
+                                <p>Llamenos, visitenos o escribanos mediante este formulario y responderemos su solicitud lo mas pronto posible.</p>
+                            </div>
+                        </div>
+
+                        <form id="formInscripcion" class="inscripcion-form">
+                            <div class="inscripcion-grid">
+                                <div class="inscripcion-field">
+                                    <label for="insNombre">Nombre:</label>
+                                    <input class="inscripcion-input" type="text" id="insNombre" name="nombre" placeholder="Escribe tu nombre completo" required>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="insEmail">E-mail:</label>
+                                    <input class="inscripcion-input" type="email" id="insEmail" name="email" placeholder="correo@ejemplo.com" required>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="insTelefono">Telefono:</label>
+                                    <input class="inscripcion-input" type="text" id="insTelefono" name="telefono" placeholder="Tu numero de contacto" required>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="insMensaje">Mensaje:</label>
+                                    <textarea class="inscripcion-textarea" id="insMensaje" name="mensaje" placeholder="Quiero informacion para inscribirme en el club" required></textarea>
+                                </div>
+                            </div>
+                            <div class="inscripcion-actions">
+                                <button class="btn btn-primary" type="submit">Enviar inscripcion</button>
+                            </div>
+                            <div class="inscripcion-note">Al enviar, se abrira WhatsApp con tu informacion lista para contactar al club.</div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="historia-drawer" id="codigoDrawer" aria-hidden="true">
+    <div class="historia-drawer-backdrop" data-close-codigo="1"></div>
+    <div class="historia-drawer-panel" role="dialog" aria-modal="true" aria-label="Registrarse">
+        <div class="historia-drawer-head">
+            <div>
+                <h3 class="historia-drawer-title">Registrarse</h3>
+            </div>
+            <button class="historia-drawer-close" type="button" data-close-codigo="1" aria-label="Cerrar">×</button>
+        </div>
+        <div class="historia-drawer-body">
+            <div class="drawer-content-wrap">
+                <div class="drawer-summary-grid">
+                    <div class="drawer-summary-card">
+                        <p class="drawer-eyebrow">Registro con codigo</p>
+                        <div class="historia-hero">
+                            <div class="drawer-lead">Si ya pagaste la inscripcion, completa aqui toda la informacion del deportista.</div>
+                            <div class="historia-hero-desc">
+                                Ingresa el codigo entregado en la factura. Despues podras llenar los datos del estudiante, la informacion del acudiente y subir las fotos requeridas.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="drawer-quick-card">
+                        <h4 class="drawer-quick-title">Vas a necesitar</h4>
+                        <ul class="drawer-points">
+                            <li>Codigo de inscripcion generado por el club.</li>
+                            <li>Documento, EPS y datos del estudiante.</li>
+                            <li>Datos completos del acudiente.</li>
+                            <li>Fotos del nino y del documento.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="drawer-section-block">
+                    <div class="inscripcion-grid inscripcion-grid-2">
+                        <div class="inscripcion-field">
+                            <label for="codigoInscripcionInput">Codigo de inscripcion</label>
+                            <input class="inscripcion-input" type="text" id="codigoInscripcionInput" placeholder="Ej: INS-20260603-ABC123">
+                        </div>
+                        <div class="inscripcion-field">
+                            <label>&nbsp;</label>
+                            <button class="btn btn-primary" type="button" id="btnBuscarCodigo">Validar codigo</button>
+                        </div>
+                    </div>
+                    <div id="codigoLookupFeedback" class="drawer-feedback codigo-hidden"></div>
+                    <div id="codigoSummary" class="codigo-summary codigo-hidden">
+                        <div class="codigo-summary-item">
+                            <div class="k">Nino</div>
+                            <div class="v" id="codigoNombreNino">-</div>
+                        </div>
+                        <div class="codigo-summary-item">
+                            <div class="k">Pago</div>
+                            <div class="v" id="codigoValorPago">-</div>
+                        </div>
+                        <div class="codigo-summary-item">
+                            <div class="k">Metodo</div>
+                            <div class="v" id="codigoMetodoPago">-</div>
+                        </div>
+                    </div>
+                    <div class="codigo-helper">El acceso del alumno quedara con el correo del acudiente y la contrasena inicial sera el numero de documento del estudiante.</div>
+                    <div class="registro-steps codigo-hidden" id="registroSteps">
+                        <div class="registro-step is-active" data-step-indicator="1">
+                            <div class="registro-step-num">1</div>
+                            <div class="registro-step-title">Datos del deportista</div>
+                            <div class="registro-step-copy">Documento, EPS, genero y aceptacion de politicas.</div>
+                        </div>
+                        <div class="registro-step" data-step-indicator="2">
+                            <div class="registro-step-num">2</div>
+                            <div class="registro-step-title">Acudiente y soportes</div>
+                            <div class="registro-step-copy">Datos del padre o acudiente y fotos requeridas.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="drawer-section-block codigo-hidden" id="codigoFormWrap">
+                    <form id="formCompletarInscripcion" class="inscripcion-form" enctype="multipart/form-data">
+                        <input type="hidden" id="codigoFormValue" name="codigo">
+                        <div class="registro-pane is-active" data-step-pane="1">
+                            <div class="inscripcion-grid inscripcion-grid-2">
+                                <div class="inscripcion-field">
+                                    <label for="compTipoDocumento">Tipo de documento</label>
+                                    <select class="inscripcion-input" id="compTipoDocumento" name="tipo_documento" required>
+                                        <option value="">Selecciona</option>
+                                        <option value="Tarjeta de Identidad">Tarjeta de Identidad</option>
+                                        <option value="Registro Civil">Registro Civil</option>
+                                        <option value="Cedula de Ciudadania">Cedula de Ciudadania</option>
+                                        <option value="Pasaporte">Pasaporte</option>
+                                    </select>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="compDocumento">Numero de documento</label>
+                                    <input class="inscripcion-input" type="text" id="compDocumento" name="documento" required>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="compNombres">Nombres</label>
+                                    <input class="inscripcion-input" type="text" id="compNombres" name="nombres" required>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="compApellidos">Apellidos</label>
+                                    <input class="inscripcion-input" type="text" id="compApellidos" name="apellidos" required>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="compFechaNacimiento">Fecha de nacimiento</label>
+                                    <input class="inscripcion-input" type="date" id="compFechaNacimiento" name="fecha_nacimiento" required>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="compGenero">Genero</label>
+                                    <select class="inscripcion-input" id="compGenero" name="genero" required>
+                                        <option value="">Selecciona</option>
+                                        <option value="Femenino">Femenino</option>
+                                        <option value="Masculino">Masculino</option>
+                                        <option value="Otro">Otro</option>
+                                    </select>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="compCiudadNacimiento">Ciudad de nacimiento</label>
+                                    <input class="inscripcion-input" type="text" id="compCiudadNacimiento" name="ciudad_nacimiento" required>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="compEps">EPS</label>
+                                    <input class="inscripcion-input" type="text" id="compEps" name="eps" required>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="compTipoSangre">Tipo de sangre</label>
+                                    <input class="inscripcion-input" type="text" id="compTipoSangre" name="tipo_sangre" placeholder="O+" required>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="compNivel">Nivel</label>
+                                    <select class="inscripcion-input" id="compNivel" name="nivel">
+                                        <option value="Principiante">Principiante</option>
+                                        <option value="Intermedio">Intermedio</option>
+                                        <option value="Avanzado">Avanzado</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="inscripcion-check">
+                                <input type="checkbox" id="compPoliticas" name="acepta_politicas" value="1" required>
+                                <span>Acepto las politicas de privacidad y autorizo el tratamiento de los datos del estudiante y del acudiente para el proceso de inscripcion.</span>
+                            </div>
+                            <div class="registro-actions">
+                                <button class="btn btn-primary" type="button" data-reg-next="1">Siguiente</button>
+                            </div>
+                        </div>
+
+                        <div class="registro-pane" data-step-pane="2">
+                            <div class="inscripcion-grid inscripcion-grid-2">
+                                <div class="inscripcion-field">
+                                    <label for="compNombreAcudiente">Nombre del acudiente</label>
+                                    <input class="inscripcion-input" type="text" id="compNombreAcudiente" name="nombre_acudiente" required>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="compApellidoAcudiente">Apellido del acudiente</label>
+                                    <input class="inscripcion-input" type="text" id="compApellidoAcudiente" name="apellido_acudiente" required>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="compTipoDocAcudiente">Tipo de documento del acudiente</label>
+                                    <select class="inscripcion-input" id="compTipoDocAcudiente" name="tipo_documento_acudiente" required>
+                                        <option value="">Selecciona</option>
+                                        <option value="Cedula de Ciudadania">Cedula de Ciudadania</option>
+                                        <option value="Cedula de Extranjeria">Cedula de Extranjeria</option>
+                                        <option value="Pasaporte">Pasaporte</option>
+                                    </select>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="compNumeroDocAcudiente">Numero de documento del acudiente</label>
+                                    <input class="inscripcion-input" type="text" id="compNumeroDocAcudiente" name="numero_documento_acudiente" required>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="compCorreoAcudiente">Correo electronico</label>
+                                    <input class="inscripcion-input" type="email" id="compCorreoAcudiente" name="correo_acudiente" required>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="compTelefonoAcudiente">Telefono</label>
+                                    <input class="inscripcion-input" type="text" id="compTelefonoAcudiente" name="telefono_acudiente" required>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="compDireccionResidencia">Direccion de residencia</label>
+                                    <input class="inscripcion-input" type="text" id="compDireccionResidencia" name="direccion_residencia" required>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="compBarrio">Barrio</label>
+                                    <input class="inscripcion-input" type="text" id="compBarrio" name="barrio" required>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="compParentesco">Parentesco</label>
+                                    <input class="inscripcion-input" type="text" id="compParentesco" name="parentesco_acudiente" required>
+                                </div>
+                                <div class="inscripcion-field">
+                                    <label for="compCiudadResidencia">Ciudad de residencia</label>
+                                    <input class="inscripcion-input" type="text" id="compCiudadResidencia" name="ciudad_residencia" required>
+                                </div>
+                            </div>
+
+                            <div class="upload-grid" style="margin-top:16px;">
+                                <div class="upload-card">
+                                    <div class="upload-card-title">Foto del rostro del nino</div>
+                                    <div class="upload-card-copy">Sube una imagen clara del estudiante, de frente y con buena iluminacion.</div>
+                                    <input class="inscripcion-input" type="file" id="compFotoNino" name="foto_nino" accept="image/*" required>
+                                </div>
+                                <div class="upload-card">
+                                    <div class="upload-card-title">Documento por el frente</div>
+                                    <div class="upload-card-copy">Si el estudiante tiene tarjeta de identidad o documento similar, subelo por el frente.</div>
+                                    <input class="inscripcion-input" type="file" id="compDocFrente" name="foto_documento_frente" accept="image/*">
+                                </div>
+                                <div class="upload-card">
+                                    <div class="upload-card-title">Documento por el reverso</div>
+                                    <div class="upload-card-copy">Sube la parte posterior del documento para completar la verificacion.</div>
+                                    <input class="inscripcion-input" type="file" id="compDocReverso" name="foto_documento_reverso" accept="image/*">
+                                </div>
+                                <div class="upload-card wide" id="registroCivilCard">
+                                    <div class="upload-card-title">Foto del registro civil</div>
+                                    <div class="upload-card-copy">Si el estudiante se identifica con registro civil, adjunta la imagen aqui.</div>
+                                    <input class="inscripcion-input" type="file" id="compRegistroCivil" name="foto_registro_civil" accept="image/*">
+                                </div>
+                            </div>
+
+                            <div class="registro-actions registro-actions-between">
+                                <button class="btn btn-outline" type="button" data-reg-prev="1">Atras</button>
+                                <button class="btn btn-primary" type="submit">Completar registro</button>
+                            </div>
+                        </div>
+                        <div id="codigoSubmitFeedback" class="drawer-feedback codigo-hidden"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="login-modal" id="loginModal" aria-hidden="true">
+    <div class="login-modal-backdrop" data-close-login="1"></div>
+    <div class="login-modal-dialog" role="dialog" aria-modal="true" aria-label="Iniciar sesión">
+        <button class="login-modal-close" type="button" data-close-login="1" aria-label="Cerrar">×</button>
+        <div class="login-panel">
+            <div class="login-left">
+                <div class="login-brand">
+                    <div class="login-logo" aria-hidden="true">
+                        <img src="../public/assets/img/arzariosclublog.png" alt="" style="width:100%; height:100%; object-fit:contain;">
+                    </div>
+                    <div>
+                        <div class="login-brand-title">CLUB DEPORTIVO</div>
+                        <div class="login-brand-sub">Sistema Administrativo</div>
+                    </div>
+                </div>
+
+                <div class="login-headline">
+                    Gestión<br>
+                    deportiva<br>
+                    <span class="accent">profesional.</span>
+                </div>
+
+                <div class="login-desc">
+                    Administra deportistas, pagos, horarios y asistencia desde un solo lugar.
+                </div>
+
+                <ul class="login-features">
+                    <li>Control de deportistas y docentes</li>
+                    <li>Registro de pagos y comprobantes</li>
+                    <li>Gestión de horarios y asistencia</li>
+                </ul>
+
+                <div class="login-footer">© 2026 Club Deportivo. Todos los derechos reservados.</div>
+            </div>
+
+            <div class="login-right">
+                <div class="login-welcome">Bienvenido</div>
+                <div class="login-welcome-sub">Ingresa tus credenciales para continuar</div>
+
+                <form id="formLogin" class="login-form">
+                    <div class="login-field">
+                        <div class="login-label">Usuario <span class="login-req">*</span></div>
+                        <input class="login-input" type="text" id="username" autocomplete="username" required>
+                    </div>
+
+                    <div class="login-field">
+                        <div class="login-label">Contraseña <span class="login-req">*</span></div>
+                        <input class="login-input" type="password" id="password" autocomplete="current-password" required>
+                    </div>
+
+                    <button class="login-btn" type="submit">Ingresar al sistema</button>
+
+                    <p id="error" class="login-error"></p>
+                    <div class="login-help">¿Problemas para acceder?<br>Contacta al administrador del sistema.</div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let lastFocus = null;
+let openHistoria = () => {};
+let closeHistoria = () => {};
+let openFilosofia = () => {};
+let closeFilosofia = () => {};
+let openInscripcion = () => {};
+let closeInscripcion = () => {};
+let openCodigo = () => {};
+let closeCodigo = () => {};
+let openVision = () => {};
+let closeVision = () => {};
+let openMision = () => {};
+let closeMision = () => {};
+let openLightbox = () => {};
+let closeLightbox = () => {};
+
+const loginModal = document.getElementById('loginModal');
+const openLogin = () => {
+    if (!loginModal) return;
+    lastFocus = document.activeElement;
+    loginModal.classList.add('is-open');
+    loginModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-modal-open');
+    setTimeout(() => {
+        const el = document.getElementById('username');
+        if (el) el.focus();
+    }, 0);
+};
+
+const closeLogin = () => {
+    if (!loginModal) return;
+    loginModal.classList.remove('is-open');
+    loginModal.setAttribute('aria-hidden', 'true');
+    const other = document.getElementById('historiaDrawer');
+    const other2 = document.getElementById('filosofiaDrawer');
+    const other2b = document.getElementById('inscripcionDrawer');
+    const other2c = document.getElementById('codigoDrawer');
+    const other3 = document.getElementById('visionDrawer');
+    const other4 = document.getElementById('misionDrawer');
+    if (
+        (!other || !other.classList.contains('is-open')) &&
+        (!other2 || !other2.classList.contains('is-open')) &&
+        (!other2b || !other2b.classList.contains('is-open')) &&
+        (!other2c || !other2c.classList.contains('is-open')) &&
+        (!other3 || !other3.classList.contains('is-open')) &&
+        (!other4 || !other4.classList.contains('is-open'))
+    ) {
+        document.body.classList.remove('is-modal-open');
+    }
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+};
+
+document.querySelectorAll('[data-open-login]').forEach(el => {
+    el.addEventListener('click', (e) => {
+        e.preventDefault();
+        openLogin();
+    });
+});
+
+document.querySelectorAll('[data-close-login]').forEach(el => {
+    el.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeLogin();
+    });
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const lb = document.getElementById('imageLightbox');
+    if (lb && lb.classList.contains('is-open')) {
+        closeLightbox();
+        return;
+    }
+    const vd = document.getElementById('visionDrawer');
+    if (vd && vd.classList.contains('is-open')) {
+        closeVision();
+        return;
+    }
+    const md = document.getElementById('misionDrawer');
+    if (md && md.classList.contains('is-open')) {
+        closeMision();
+        return;
+    }
+    const idr = document.getElementById('inscripcionDrawer');
+    if (idr && idr.classList.contains('is-open')) {
+        closeInscripcion();
+        return;
+    }
+    const cdr = document.getElementById('codigoDrawer');
+    if (cdr && cdr.classList.contains('is-open')) {
+        closeCodigo();
+        return;
+    }
+    const fd = document.getElementById('filosofiaDrawer');
+    if (fd && fd.classList.contains('is-open')) {
+        closeFilosofia();
+        return;
+    }
+    const hd = document.getElementById('historiaDrawer');
+    if (hd && hd.classList.contains('is-open')) {
+        closeHistoria();
+        return;
+    }
+    if (loginModal && loginModal.classList.contains('is-open')) {
+        closeLogin();
+    }
+});
+
+const heroCarousel = document.getElementById('heroCarousel');
+if (heroCarousel) {
+    const slides = [
+        {
+            img: "../public/assets/img/hero.jpg",
+            fallback: "../public/assets/img/arzariosclublog.png",
+            title: "Trabajamos día a día para crear campeones",
+            subtitle: "Clases grupales y personales. Entrenamiento físico y técnico. Inscripción por WhatsApp."
+        },
+        {
+            img: "../public/assets/img/slide-2.jpg",
+            fallback: "../public/assets/img/hero.jpg",
+            title: "Formación por niveles",
+            subtitle: "Grupos de iniciación, avanzado y adultos (según disponibilidad)."
+        },
+        {
+            img: "../public/assets/img/slide-3.jpg",
+            fallback: "../public/assets/img/hero.jpg",
+            title: "Participación en eventos",
+            subtitle: "Acompañamos el proceso y la participación en eventos departamentales."
+        }
+    ];
+
+    const slideEls = [];
+    const dotEls = [];
+
+    const dots = document.createElement('div');
+    dots.className = 'hc-dots';
+
+    slides.forEach((s, idx) => {
+        const el = document.createElement('div');
+        el.className = 'hc-slide' + (idx === 0 ? ' is-active' : '');
+        el.style.backgroundImage = `linear-gradient(180deg, rgba(2, 6, 23, 0.55), rgba(2, 6, 23, 0.10)), url("${s.img}"), url("${s.fallback}")`;
+
+        const cap = document.createElement('div');
+        cap.className = 'hc-caption';
+
+        const t = document.createElement('div');
+        t.className = 't';
+        t.textContent = s.title;
+
+        const sub = document.createElement('div');
+        sub.className = 's';
+        sub.textContent = s.subtitle;
+
+        cap.appendChild(t);
+        cap.appendChild(sub);
+        el.appendChild(cap);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'hc-dot' + (idx === 0 ? ' is-active' : '');
+        dot.setAttribute('aria-label', `Ir a imagen ${idx + 1}`);
+        dot.addEventListener('click', () => setActive(idx, true));
+
+        dots.appendChild(dot);
+        slideEls.push(el);
+        dotEls.push(dot);
+        heroCarousel.appendChild(el);
+    });
+
+    heroCarousel.appendChild(dots);
+
+    let active = 0;
+    let timer = null;
+
+    const setActive = (idx, userAction) => {
+        if (idx === active) return;
+        slideEls[active].classList.remove('is-active');
+        dotEls[active].classList.remove('is-active');
+        active = idx;
+        slideEls[active].classList.add('is-active');
+        dotEls[active].classList.add('is-active');
+        if (userAction) restart();
+    };
+
+    const next = () => setActive((active + 1) % slideEls.length, false);
+
+    const restart = () => {
+        if (timer) clearInterval(timer);
+        timer = setInterval(next, 5200);
+    };
+
+    restart();
+    heroCarousel.addEventListener('mouseenter', () => { if (timer) clearInterval(timer); });
+    heroCarousel.addEventListener('mouseleave', restart);
+    heroCarousel.addEventListener('click', (e) => {
+        const target = e.target;
+        if (target instanceof Element && target.closest('.hc-dot')) return;
+        setActive((active + 1) % slideEls.length, true);
+    });
+}
+
+const compTrack = document.getElementById('compTrack');
+if (compTrack) {
+    const escapeHtml = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const fmtFecha = (iso) => {
+        const s = String(iso || '');
+        if (!s) return '';
+        const parts = s.split('-');
+        if (parts.length !== 3) return s;
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    };
+
+    const render = (items) => {
+        compTrack.innerHTML = '';
+        const list = Array.isArray(items) ? items : [];
+        if (list.length === 0) {
+            compTrack.innerHTML = '<div class="text-muted" style="padding:8px 4px;">Aún no hay competencias publicadas.</div>';
+            return;
+        }
+        list.forEach((it) => {
+            const img = it.imagen ? `../public/${it.imagen}` : '';
+            const mes = it.mes || '';
+            const fecha = fmtFecha(it.fecha);
+            const lugar = it.lugar || '';
+            const sub = [fecha, lugar].filter(Boolean).join(' · ');
+
+            const item = document.createElement('div');
+            item.className = 'comp-item';
+
+            const month = document.createElement('div');
+            month.className = 'comp-month-top';
+            month.textContent = mes || '';
+
+            const card = document.createElement('div');
+            card.className = 'comp-card';
+
+            const top = document.createElement('div');
+            top.className = 'comp-img';
+            const im = document.createElement('img');
+            im.src = img || '../public/assets/img/hero.jpg';
+            im.alt = it.titulo || 'Competencia';
+            top.appendChild(im);
+            card.addEventListener('click', () => openLightbox(im.src, im.alt));
+
+            card.appendChild(top);
+            item.appendChild(month);
+            if (sub) {
+                const ww = document.createElement('div');
+                ww.className = 'comp-whenwhere';
+                ww.textContent = sub;
+                item.appendChild(ww);
+            }
+            item.appendChild(card);
+            compTrack.appendChild(item);
+        });
+    };
+
+    fetch('../public/api/landing_competencias.php', { cache: 'no-store' })
+        .then(r => r.json())
+        .then(data => render((data && data.items) ? data.items : []))
+        .catch(() => render([]));
+}
+
+const imageLightbox = document.getElementById('imageLightbox');
+const imageLightboxImg = document.getElementById('imageLightboxImg');
+openLightbox = (src, alt) => {
+    if (!imageLightbox || !imageLightboxImg || !src) return;
+    lastFocus = document.activeElement;
+    imageLightboxImg.src = src;
+    imageLightboxImg.alt = alt || 'Imagen ampliada';
+    imageLightbox.classList.add('is-open');
+    imageLightbox.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-modal-open');
+};
+
+closeLightbox = () => {
+    if (!imageLightbox || !imageLightboxImg) return;
+    imageLightbox.classList.remove('is-open');
+    imageLightbox.setAttribute('aria-hidden', 'true');
+    imageLightboxImg.src = '';
+    imageLightboxImg.alt = '';
+    const hasOtherPanel =
+        (loginModal && loginModal.classList.contains('is-open')) ||
+        (document.getElementById('historiaDrawer')?.classList.contains('is-open')) ||
+        (document.getElementById('filosofiaDrawer')?.classList.contains('is-open')) ||
+        (document.getElementById('inscripcionDrawer')?.classList.contains('is-open')) ||
+        (document.getElementById('codigoDrawer')?.classList.contains('is-open')) ||
+        (document.getElementById('visionDrawer')?.classList.contains('is-open')) ||
+        (document.getElementById('misionDrawer')?.classList.contains('is-open'));
+    if (!hasOtherPanel) document.body.classList.remove('is-modal-open');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+};
+
+document.querySelectorAll('[data-close-lightbox]').forEach(el => {
+    el.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeLightbox();
+    });
+});
+
+const historiaDrawer = document.getElementById('historiaDrawer');
+openHistoria = () => {
+    if (!historiaDrawer) return;
+    lastFocus = document.activeElement;
+    const fd = document.getElementById('filosofiaDrawer');
+    if (fd && fd.classList.contains('is-open')) closeFilosofia();
+    const idr = document.getElementById('inscripcionDrawer');
+    if (idr && idr.classList.contains('is-open')) closeInscripcion();
+    const cdr = document.getElementById('codigoDrawer');
+    if (cdr && cdr.classList.contains('is-open')) closeCodigo();
+    const vd = document.getElementById('visionDrawer');
+    if (vd && vd.classList.contains('is-open')) closeVision();
+    const md = document.getElementById('misionDrawer');
+    if (md && md.classList.contains('is-open')) closeMision();
+    historiaDrawer.classList.add('is-open');
+    historiaDrawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-modal-open');
+};
+
+closeHistoria = () => {
+    if (!historiaDrawer) return;
+    historiaDrawer.classList.remove('is-open');
+    historiaDrawer.setAttribute('aria-hidden', 'true');
+    const other2 = document.getElementById('filosofiaDrawer');
+    const other2b = document.getElementById('inscripcionDrawer');
+    const other2c = document.getElementById('codigoDrawer');
+    const other3 = document.getElementById('visionDrawer');
+    const other4 = document.getElementById('misionDrawer');
+    if (
+        !(loginModal && loginModal.classList.contains('is-open')) &&
+        !(other2 && other2.classList.contains('is-open')) &&
+        !(other2b && other2b.classList.contains('is-open')) &&
+        !(other2c && other2c.classList.contains('is-open')) &&
+        !(other3 && other3.classList.contains('is-open')) &&
+        !(other4 && other4.classList.contains('is-open'))
+    ) {
+        document.body.classList.remove('is-modal-open');
+    }
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+};
+
+document.querySelectorAll('[data-open-historia]').forEach(el => {
+    el.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeNosotros();
+        setCurrentNavLink('nosotros');
+        openHistoria();
+    });
+});
+
+document.querySelectorAll('[data-close-historia]').forEach(el => {
+    el.addEventListener('click', () => closeHistoria());
+});
+
+if (location.hash === '#historia') {
+    openHistoria();
+}
+
+const filosofiaDrawer = document.getElementById('filosofiaDrawer');
+openFilosofia = () => {
+    if (!filosofiaDrawer) return;
+    lastFocus = document.activeElement;
+    const hd = document.getElementById('historiaDrawer');
+    if (hd && hd.classList.contains('is-open')) closeHistoria();
+    const idr = document.getElementById('inscripcionDrawer');
+    if (idr && idr.classList.contains('is-open')) closeInscripcion();
+    const cdr = document.getElementById('codigoDrawer');
+    if (cdr && cdr.classList.contains('is-open')) closeCodigo();
+    const vd = document.getElementById('visionDrawer');
+    if (vd && vd.classList.contains('is-open')) closeVision();
+    const md = document.getElementById('misionDrawer');
+    if (md && md.classList.contains('is-open')) closeMision();
+    filosofiaDrawer.classList.add('is-open');
+    filosofiaDrawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-modal-open');
+};
+
+closeFilosofia = () => {
+    if (!filosofiaDrawer) return;
+    filosofiaDrawer.classList.remove('is-open');
+    filosofiaDrawer.setAttribute('aria-hidden', 'true');
+    const other = document.getElementById('historiaDrawer');
+    const other2 = document.getElementById('inscripcionDrawer');
+    const other2b = document.getElementById('codigoDrawer');
+    const other3 = document.getElementById('visionDrawer');
+    const other4 = document.getElementById('misionDrawer');
+    if (
+        !(loginModal && loginModal.classList.contains('is-open')) &&
+        !(other && other.classList.contains('is-open')) &&
+        !(other2 && other2.classList.contains('is-open')) &&
+        !(other2b && other2b.classList.contains('is-open')) &&
+        !(other3 && other3.classList.contains('is-open')) &&
+        !(other4 && other4.classList.contains('is-open'))
+    ) {
+        document.body.classList.remove('is-modal-open');
+    }
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+};
+
+document.querySelectorAll('[data-open-filosofia]').forEach(el => {
+    el.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeNosotros();
+        setCurrentNavLink('filosofia');
+        openFilosofia();
+    });
+});
+
+document.querySelectorAll('[data-close-filosofia]').forEach(el => {
+    el.addEventListener('click', () => closeFilosofia());
+});
+
+if (location.hash === '#filosofia') {
+    openFilosofia();
+}
+
+const inscripcionDrawer = document.getElementById('inscripcionDrawer');
+openInscripcion = () => {
+    if (!inscripcionDrawer) return;
+    lastFocus = document.activeElement;
+    const hd = document.getElementById('historiaDrawer');
+    if (hd && hd.classList.contains('is-open')) closeHistoria();
+    const fd = document.getElementById('filosofiaDrawer');
+    if (fd && fd.classList.contains('is-open')) closeFilosofia();
+    const cdr = document.getElementById('codigoDrawer');
+    if (cdr && cdr.classList.contains('is-open')) closeCodigo();
+    const vd = document.getElementById('visionDrawer');
+    if (vd && vd.classList.contains('is-open')) closeVision();
+    const md = document.getElementById('misionDrawer');
+    if (md && md.classList.contains('is-open')) closeMision();
+    inscripcionDrawer.classList.add('is-open');
+    inscripcionDrawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-modal-open');
+};
+
+closeInscripcion = () => {
+    if (!inscripcionDrawer) return;
+    inscripcionDrawer.classList.remove('is-open');
+    inscripcionDrawer.setAttribute('aria-hidden', 'true');
+    const other = document.getElementById('historiaDrawer');
+    const other2 = document.getElementById('filosofiaDrawer');
+    const other2b = document.getElementById('codigoDrawer');
+    const other3 = document.getElementById('visionDrawer');
+    const other4 = document.getElementById('misionDrawer');
+    if (
+        !(loginModal && loginModal.classList.contains('is-open')) &&
+        !(other && other.classList.contains('is-open')) &&
+        !(other2 && other2.classList.contains('is-open')) &&
+        !(other2b && other2b.classList.contains('is-open')) &&
+        !(other3 && other3.classList.contains('is-open')) &&
+        !(other4 && other4.classList.contains('is-open'))
+    ) {
+        document.body.classList.remove('is-modal-open');
+    }
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+};
+
+document.querySelectorAll('[data-open-inscripcion]').forEach(el => {
+    el.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeNosotros();
+        setCurrentNavLink('inscripcion');
+        openInscripcion();
+    });
+});
+
+document.querySelectorAll('[data-close-inscripcion]').forEach(el => {
+    el.addEventListener('click', () => closeInscripcion());
+});
+
+if (location.hash === '#inscripcion') {
+    openInscripcion();
+}
+
+const codigoDrawer = document.getElementById('codigoDrawer');
+openCodigo = () => {
+    if (!codigoDrawer) return;
+    lastFocus = document.activeElement;
+    const hd = document.getElementById('historiaDrawer');
+    if (hd && hd.classList.contains('is-open')) closeHistoria();
+    const fd = document.getElementById('filosofiaDrawer');
+    if (fd && fd.classList.contains('is-open')) closeFilosofia();
+    const idr = document.getElementById('inscripcionDrawer');
+    if (idr && idr.classList.contains('is-open')) closeInscripcion();
+    const vd = document.getElementById('visionDrawer');
+    if (vd && vd.classList.contains('is-open')) closeVision();
+    const md = document.getElementById('misionDrawer');
+    if (md && md.classList.contains('is-open')) closeMision();
+    codigoDrawer.classList.add('is-open');
+    codigoDrawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-modal-open');
+    if (typeof resetCodigoFlow === 'function') resetCodigoFlow();
+    if (typeof formCompletarInscripcion !== 'undefined' && formCompletarInscripcion) formCompletarInscripcion.reset();
+    setTimeout(() => {
+        if (codigoInput) codigoInput.focus();
+    }, 0);
+};
+
+closeCodigo = () => {
+    if (!codigoDrawer) return;
+    codigoDrawer.classList.remove('is-open');
+    codigoDrawer.setAttribute('aria-hidden', 'true');
+    const other = document.getElementById('historiaDrawer');
+    const other2 = document.getElementById('filosofiaDrawer');
+    const other3 = document.getElementById('inscripcionDrawer');
+    const other4 = document.getElementById('visionDrawer');
+    const other5 = document.getElementById('misionDrawer');
+    if (
+        !(loginModal && loginModal.classList.contains('is-open')) &&
+        !(other && other.classList.contains('is-open')) &&
+        !(other2 && other2.classList.contains('is-open')) &&
+        !(other3 && other3.classList.contains('is-open')) &&
+        !(other4 && other4.classList.contains('is-open')) &&
+        !(other5 && other5.classList.contains('is-open'))
+    ) {
+        document.body.classList.remove('is-modal-open');
+    }
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+};
+
+document.querySelectorAll('[data-open-codigo]').forEach(el => {
+    el.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeNosotros();
+        openCodigo();
+    });
+});
+
+document.querySelectorAll('[data-close-codigo]').forEach(el => {
+    el.addEventListener('click', () => closeCodigo());
+});
+
+if (location.hash === '#codigo') {
+    openCodigo();
+}
+
+const visionDrawer = document.getElementById('visionDrawer');
+openVision = () => {
+    if (!visionDrawer) return;
+    lastFocus = document.activeElement;
+    const hd = document.getElementById('historiaDrawer');
+    if (hd && hd.classList.contains('is-open')) closeHistoria();
+    const fd = document.getElementById('filosofiaDrawer');
+    if (fd && fd.classList.contains('is-open')) closeFilosofia();
+    const idr = document.getElementById('inscripcionDrawer');
+    if (idr && idr.classList.contains('is-open')) closeInscripcion();
+    const cdr = document.getElementById('codigoDrawer');
+    if (cdr && cdr.classList.contains('is-open')) closeCodigo();
+    const md = document.getElementById('misionDrawer');
+    if (md && md.classList.contains('is-open')) closeMision();
+    visionDrawer.classList.add('is-open');
+    visionDrawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-modal-open');
+};
+
+closeVision = () => {
+    if (!visionDrawer) return;
+    visionDrawer.classList.remove('is-open');
+    visionDrawer.setAttribute('aria-hidden', 'true');
+    const other = document.getElementById('historiaDrawer');
+    const other2 = document.getElementById('filosofiaDrawer');
+    const other3 = document.getElementById('misionDrawer');
+    const other4 = document.getElementById('inscripcionDrawer');
+    const other5 = document.getElementById('codigoDrawer');
+    if (
+        !(loginModal && loginModal.classList.contains('is-open')) &&
+        !(other && other.classList.contains('is-open')) &&
+        !(other2 && other2.classList.contains('is-open')) &&
+        !(other3 && other3.classList.contains('is-open')) &&
+        !(other4 && other4.classList.contains('is-open')) &&
+        !(other5 && other5.classList.contains('is-open'))
+    ) {
+        document.body.classList.remove('is-modal-open');
+    }
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+};
+
+document.querySelectorAll('[data-open-vision]').forEach(el => {
+    el.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeNosotros();
+        setCurrentNavLink('nosotros');
+        openVision();
+    });
+});
+
+document.querySelectorAll('[data-close-vision]').forEach(el => {
+    el.addEventListener('click', () => closeVision());
+});
+
+if (location.hash === '#vision') {
+    openVision();
+}
+
+const misionDrawer = document.getElementById('misionDrawer');
+openMision = () => {
+    if (!misionDrawer) return;
+    lastFocus = document.activeElement;
+    const hd = document.getElementById('historiaDrawer');
+    if (hd && hd.classList.contains('is-open')) closeHistoria();
+    const fd = document.getElementById('filosofiaDrawer');
+    if (fd && fd.classList.contains('is-open')) closeFilosofia();
+    const idr = document.getElementById('inscripcionDrawer');
+    if (idr && idr.classList.contains('is-open')) closeInscripcion();
+    const cdr = document.getElementById('codigoDrawer');
+    if (cdr && cdr.classList.contains('is-open')) closeCodigo();
+    const vd = document.getElementById('visionDrawer');
+    if (vd && vd.classList.contains('is-open')) closeVision();
+    misionDrawer.classList.add('is-open');
+    misionDrawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-modal-open');
+};
+
+closeMision = () => {
+    if (!misionDrawer) return;
+    misionDrawer.classList.remove('is-open');
+    misionDrawer.setAttribute('aria-hidden', 'true');
+    const other = document.getElementById('historiaDrawer');
+    const other2 = document.getElementById('filosofiaDrawer');
+    const other3 = document.getElementById('visionDrawer');
+    const other4 = document.getElementById('inscripcionDrawer');
+    const other5 = document.getElementById('codigoDrawer');
+    if (
+        !(loginModal && loginModal.classList.contains('is-open')) &&
+        !(other && other.classList.contains('is-open')) &&
+        !(other2 && other2.classList.contains('is-open')) &&
+        !(other3 && other3.classList.contains('is-open')) &&
+        !(other4 && other4.classList.contains('is-open')) &&
+        !(other5 && other5.classList.contains('is-open'))
+    ) {
+        document.body.classList.remove('is-modal-open');
+    }
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+};
+
+document.querySelectorAll('[data-open-mision]').forEach(el => {
+    el.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeNosotros();
+        setCurrentNavLink('nosotros');
+        openMision();
+    });
+});
+
+document.querySelectorAll('[data-close-mision]').forEach(el => {
+    el.addEventListener('click', () => closeMision());
+});
+
+if (location.hash === '#mision') {
+    openMision();
+}
+
+const nosotrosMenu = document.getElementById('nosotrosMenu');
+const nosotrosToggle = document.getElementById('nosotrosToggle');
+const closeNosotros = () => {
+    if (!nosotrosMenu || !nosotrosToggle) return;
+    nosotrosMenu.classList.remove('is-open');
+    nosotrosToggle.setAttribute('aria-expanded', 'false');
+};
+
+const openNosotros = () => {
+    if (!nosotrosMenu || !nosotrosToggle) return;
+    nosotrosMenu.classList.add('is-open');
+    nosotrosToggle.setAttribute('aria-expanded', 'true');
+};
+
+const closePanelsForNavigation = () => {
+    if (loginModal && loginModal.classList.contains('is-open')) closeLogin();
+    const hd = document.getElementById('historiaDrawer');
+    if (hd && hd.classList.contains('is-open')) closeHistoria();
+    const fd = document.getElementById('filosofiaDrawer');
+    if (fd && fd.classList.contains('is-open')) closeFilosofia();
+    const idr = document.getElementById('inscripcionDrawer');
+    if (idr && idr.classList.contains('is-open')) closeInscripcion();
+    const cdr = document.getElementById('codigoDrawer');
+    if (cdr && cdr.classList.contains('is-open')) closeCodigo();
+    const vd = document.getElementById('visionDrawer');
+    if (vd && vd.classList.contains('is-open')) closeVision();
+    const md = document.getElementById('misionDrawer');
+    if (md && md.classList.contains('is-open')) closeMision();
+    closeNosotros();
+};
+
+if (nosotrosToggle) {
+    nosotrosToggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        setCurrentNavLink('nosotros');
+        if (!nosotrosMenu) return;
+        if (nosotrosMenu.classList.contains('is-open')) closeNosotros();
+        else openNosotros();
+    });
+}
+
+document.addEventListener('click', (e) => {
+    if (!nosotrosMenu || !nosotrosMenu.classList.contains('is-open')) return;
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+    if (!nosotrosMenu.contains(t)) closeNosotros();
+});
+
+document.querySelectorAll('.nav-links > a[href^="#"]').forEach(el => {
+    el.addEventListener('click', (e) => {
+        const href = el.getAttribute('href') || '';
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        const linkKey = el.getAttribute('data-nav-key') || href.replace('#', '');
+        setCurrentNavLink(linkKey);
+        closePanelsForNavigation();
+        requestAnimationFrame(() => {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (history && typeof history.replaceState === 'function') {
+                history.replaceState(null, '', href);
+            } else {
+                location.hash = href;
+            }
+        });
+    });
+});
+
+const navBar = document.querySelector('.nav');
+const syncNavScrollState = () => {
+    if (!navBar) return;
+    navBar.classList.toggle('is-scrolled', window.scrollY > 18);
+};
+
+syncNavScrollState();
+window.addEventListener('scroll', syncNavScrollState, { passive: true });
+
+const topNavAnchors = Array.from(document.querySelectorAll('.nav-links > a[href^="#"]'));
+const topNavButtons = Array.from(document.querySelectorAll('.nav-links > .nav-dd .nav-dd-btn'));
+const setCurrentNavLink = (id) => {
+    topNavAnchors.forEach((link) => {
+        link.classList.toggle('is-current', (link.getAttribute('data-nav-key') || '') === id);
+    });
+    topNavButtons.forEach((btn) => {
+        btn.classList.toggle('is-current', (btn.getAttribute('data-nav-key') || '') === id);
+    });
+};
+
+const sectionIds = topNavAnchors
+    .map((link) => (link.getAttribute('data-nav-key') || ''))
+    .filter(Boolean);
+
+const sectionObserver = new IntersectionObserver((entries) => {
+    const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    if (visible.length) setCurrentNavLink(visible[0].target.id);
+}, { rootMargin: '-35% 0px -45% 0px', threshold: [0.2, 0.45, 0.7] });
+
+sectionIds.forEach((id) => {
+    const section = document.getElementById(id);
+    if (section) sectionObserver.observe(section);
+});
+
+setCurrentNavLink((location.hash || '#inicio').replace('#', '') || 'inicio');
+
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+    });
+}, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal, .offer-card, .contact-card, .instructor-card, .comp-item, .pillcard').forEach((el) => {
+    if (!el.classList.contains('reveal')) el.classList.add('reveal');
+    revealObserver.observe(el);
+});
+
+const heroScrollBtn = document.getElementById('heroScrollBtn');
+if (heroScrollBtn) {
+    heroScrollBtn.addEventListener('click', () => {
+        const nextSection = document.getElementById('disciplinas') || document.getElementById('filosofia');
+        if (nextSection) nextSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+}
+
+const formInscripcion = document.getElementById('formInscripcion');
+if (formInscripcion) {
+    formInscripcion.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nombre = document.getElementById('insNombre')?.value.trim() || '';
+        const email = document.getElementById('insEmail')?.value.trim() || '';
+        const telefono = document.getElementById('insTelefono')?.value.trim() || '';
+        const mensaje = document.getElementById('insMensaje')?.value.trim() || '';
+
+        const texto = [
+            'Hola, quiero informacion para inscribirme.',
+            '',
+            `Nombre: ${nombre}`,
+            `E-mail: ${email}`,
+            `Telefono: ${telefono}`,
+            `Mensaje: ${mensaje}`
+        ].join('\n');
+
+        window.open(`https://wa.me/573133662515?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    });
+}
+
+const codigoInput = document.getElementById('codigoInscripcionInput');
+const btnBuscarCodigo = document.getElementById('btnBuscarCodigo');
+const codigoLookupFeedback = document.getElementById('codigoLookupFeedback');
+const codigoSummary = document.getElementById('codigoSummary');
+const codigoFormWrap = document.getElementById('codigoFormWrap');
+const codigoFormValue = document.getElementById('codigoFormValue');
+const codigoSubmitFeedback = document.getElementById('codigoSubmitFeedback');
+const formCompletarInscripcion = document.getElementById('formCompletarInscripcion');
+const registroSteps = document.getElementById('registroSteps');
+const registroPanes = Array.from(document.querySelectorAll('[data-step-pane]'));
+const registroIndicators = Array.from(document.querySelectorAll('[data-step-indicator]'));
+const compTipoDocumento = document.getElementById('compTipoDocumento');
+const compDocFrente = document.getElementById('compDocFrente');
+const compDocReverso = document.getElementById('compDocReverso');
+const compRegistroCivil = document.getElementById('compRegistroCivil');
+const compNombres = document.getElementById('compNombres');
+const compApellidos = document.getElementById('compApellidos');
+const compNombreAcudiente = document.getElementById('compNombreAcudiente');
+const compTelefonoAcudiente = document.getElementById('compTelefonoAcudiente');
+const registroCivilCard = document.getElementById('registroCivilCard');
+let registroCurrentStep = 1;
+
+const setDrawerFeedback = (el, message, type) => {
+    if (!el) return;
+    if (!message) {
+        el.textContent = '';
+        el.className = 'drawer-feedback codigo-hidden';
+        return;
+    }
+    el.textContent = message;
+    el.className = `drawer-feedback ${type ? `is-${type}` : ''}`.trim();
+};
+
+const setSummaryText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value || '-';
+};
+
+const fillInscripcionSummary = (item) => {
+    setSummaryText('codigoNombreNino', item.nombre_nino || '-');
+    setSummaryText('codigoValorPago', item.valor ? `$ ${item.valor}` : '-');
+    setSummaryText('codigoMetodoPago', item.metodo || '-');
+};
+
+const showRegistroStep = (step) => {
+    registroCurrentStep = step;
+    registroPanes.forEach((pane) => {
+        pane.classList.toggle('is-active', Number(pane.dataset.stepPane) === step);
+    });
+    registroIndicators.forEach((indicator) => {
+        indicator.classList.toggle('is-active', Number(indicator.dataset.stepIndicator) === step);
+    });
+};
+
+const splitNombreNino = (fullName) => {
+    const parts = (fullName || '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return ['', ''];
+    if (parts.length === 1) return [parts[0], ''];
+    return [parts.slice(0, -1).join(' '), parts.slice(-1).join(' ')];
+};
+
+const syncDocumentoUploads = () => {
+    const isRC = (compTipoDocumento?.value || '') === 'Registro Civil';
+    if (compDocFrente) compDocFrente.required = !isRC;
+    if (compDocReverso) compDocReverso.required = !isRC;
+    if (compRegistroCivil) compRegistroCivil.required = isRC;
+    if (registroCivilCard) registroCivilCard.classList.toggle('codigo-hidden', !isRC);
+};
+
+const validateCurrentStep = () => {
+    const activePane = registroPanes.find((pane) => pane.classList.contains('is-active'));
+    if (!activePane) return true;
+    const fields = Array.from(activePane.querySelectorAll('input, select, textarea')).filter((field) => !field.disabled);
+    for (const field of fields) {
+        if (typeof field.reportValidity === 'function' && !field.reportValidity()) {
+            return false;
+        }
+    }
+    return true;
+};
+
+const resetCodigoFlow = () => {
+    setDrawerFeedback(codigoLookupFeedback, '', '');
+    setDrawerFeedback(codigoSubmitFeedback, '', '');
+    codigoSummary?.classList.add('codigo-hidden');
+    codigoFormWrap?.classList.add('codigo-hidden');
+    registroSteps?.classList.add('codigo-hidden');
+    if (codigoFormValue) codigoFormValue.value = '';
+    showRegistroStep(1);
+    syncDocumentoUploads();
+};
+
+const buscarCodigoInscripcion = async () => {
+    const codigo = (codigoInput?.value || '').trim().toUpperCase();
+    if (!codigo) {
+        setDrawerFeedback(codigoLookupFeedback, 'Escribe el codigo de inscripcion.', 'danger');
+        codigoSummary?.classList.add('codigo-hidden');
+        codigoFormWrap?.classList.add('codigo-hidden');
+        return;
+    }
+
+    setDrawerFeedback(codigoLookupFeedback, 'Validando codigo...', '');
+    codigoSummary?.classList.add('codigo-hidden');
+    codigoFormWrap?.classList.add('codigo-hidden');
+
+    try {
+        const res = await fetch(`../public/api/inscripcion_publica.php?codigo=${encodeURIComponent(codigo)}`, { cache: 'no-store' });
+        const data = await res.json();
+        if (!data?.ok) {
+            setDrawerFeedback(codigoLookupFeedback, data?.message || 'No se pudo validar el codigo.', 'danger');
+            return;
+        }
+        if (data.status === 'completed') {
+            setDrawerFeedback(codigoLookupFeedback, 'Este codigo ya fue usado para completar la inscripcion.', 'danger');
+            return;
+        }
+        const item = data.item || {};
+        fillInscripcionSummary(item);
+        codigoSummary?.classList.remove('codigo-hidden');
+        codigoFormWrap?.classList.remove('codigo-hidden');
+        registroSteps?.classList.remove('codigo-hidden');
+        if (codigoFormValue) codigoFormValue.value = item.codigo || codigo;
+        const [nom, ape] = splitNombreNino(item.nombre_nino || '');
+        if (compNombres && !compNombres.value) compNombres.value = nom;
+        if (compApellidos && !compApellidos.value) compApellidos.value = ape;
+        if (compNombreAcudiente && item.nombre_padre) {
+            const partesAc = String(item.nombre_padre).trim().split(/\s+/).filter(Boolean);
+            if (partesAc.length) compNombreAcudiente.value = partesAc.slice(0, -1).join(' ') || partesAc[0];
+            const apellido = partesAc.length > 1 ? partesAc.slice(-1).join(' ') : '';
+            const apellidoInput = document.getElementById('compApellidoAcudiente');
+            if (apellidoInput && apellido) apellidoInput.value = apellido;
+        }
+        if (compTelefonoAcudiente && item.telefono) compTelefonoAcudiente.value = item.telefono;
+        showRegistroStep(1);
+        syncDocumentoUploads();
+        setDrawerFeedback(codigoLookupFeedback, 'Codigo valido. Completa la informacion del deportista y del acudiente.', 'success');
+    } catch (err) {
+        setDrawerFeedback(codigoLookupFeedback, 'No se pudo validar el codigo en este momento.', 'danger');
+    }
+};
+
+if (btnBuscarCodigo) {
+    btnBuscarCodigo.addEventListener('click', buscarCodigoInscripcion);
+}
+
+if (codigoInput) {
+    codigoInput.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        buscarCodigoInscripcion();
+    });
+}
+
+document.querySelectorAll('[data-reg-next]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        if (!validateCurrentStep()) return;
+        showRegistroStep(2);
+    });
+});
+
+document.querySelectorAll('[data-reg-prev]').forEach((btn) => {
+    btn.addEventListener('click', () => showRegistroStep(1));
+});
+
+if (compTipoDocumento) {
+    compTipoDocumento.addEventListener('change', syncDocumentoUploads);
+    syncDocumentoUploads();
+}
+
+if (formCompletarInscripcion) {
+    formCompletarInscripcion.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!validateCurrentStep()) return;
+        setDrawerFeedback(codigoSubmitFeedback, 'Guardando informacion...', '');
+        const fd = new FormData(formCompletarInscripcion);
+
+        try {
+            const res = await fetch('../public/api/inscripcion_publica.php', {
+                method: 'POST',
+                body: fd
+            });
+            const data = await res.json();
+            if (!data?.ok) {
+                setDrawerFeedback(codigoSubmitFeedback, data?.message || 'No se pudo completar la inscripcion.', 'danger');
+                return;
+            }
+            const item = data.item || {};
+            setDrawerFeedback(
+                codigoSubmitFeedback,
+                `Registro completado. Usuario: ${item.correo || ''}. Contrasena inicial: ${item.documento || ''}.`,
+                'success'
+            );
+            formCompletarInscripcion.reset();
+            if (codigoInput) codigoInput.value = '';
+            resetCodigoFlow();
+            setDrawerFeedback(
+                codigoLookupFeedback,
+                `Inscripcion completada correctamente. Usuario: ${item.correo || ''}. Contrasena inicial: ${item.documento || ''}.`,
+                'success'
+            );
+        } catch (err) {
+            setDrawerFeedback(codigoSubmitFeedback, 'Ocurrio un error al completar la inscripcion.', 'danger');
+        }
+    });
+}
+
+document.getElementById("formLogin").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    fetch("./login.php", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({username, password})
+    })
+    .then(res => {
+        return res.text();
+    })
+    .then(text => {
+        try {
+            let data = JSON.parse(text);
+
+            if(data.success){
+                window.location.href = "../public/index.php";
+            } else {
+                document.getElementById("error").innerText = data.message;
+            }
+
+        } catch(e) {
+            document.getElementById("error").innerText = "Respuesta inválida del servidor";
+        }
+    })
+    .catch(error => {
+        document.getElementById("error").innerText = "Error en el servidor";
+    });
+});
+</script>
+
+</body>
+</html>

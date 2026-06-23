@@ -1,0 +1,80 @@
+CONTEXTO DEL PROYECTO (Sistema de Gestión - Club Deportivo)
+===========================================================
+
+Ubicación
+- Ruta local: c:\xampp\htdocs\SistemaDeGestion\SistemaDeGestionED\SistemaDeGestionED
+- Entorno típico: XAMPP (Windows) + PHP + MySQL/MariaDB
+
+Arquitectura
+- Tipo: monolito web en PHP con módulos (páginas PHP independientes).
+- Navegación: panel principal con sidebar y un iframe que carga módulos.
+- Control de acceso: sesiones PHP (session_name y session_start) + verificación de rol por módulo.
+
+Tecnologías
+- Backend: PHP (procedural) + mysqli (prepared statements en varias rutas) + sesiones.
+- Base de datos: MySQL/MariaDB.
+- Frontend: HTML + Bootstrap 5 (CDN) + CSS global del tema + JavaScript.
+- Librerías UI/Charts: Font Awesome (CDN) y Chart.js (CDN) en reportes.
+
+Configuración de base de datos
+- Archivo: config\conexion.php
+- Host: localhost
+- Usuario: root
+- Base de datos: escuela_arzarios
+- Puerto: 3308
+
+Autenticación
+- UI: Login\login.html
+- Backend: Login\login.php (recibe JSON, responde JSON, crea sesión con rol y documento_docente)
+- Sesión aislada por nombre: CLUBDEPORTIVOSESSID
+
+Panel principal
+- Archivo: public\index.php
+- Función: sidebar (links) + topbar + iframe #frame para cargar módulos.
+- CSS global: public\assets\css\estilos.css
+- JS base: public\assets\js\app.js (toggle sidebar/menus)
+
+Módulos principales
+- Deportistas (admin y docente, con restricciones por rol): modulos\deportistas\*.php
+- Docentes (admin): modulos\docentes\*.php
+- Pagos (admin): modulos\pagos\registrar.php, listar.php, reporte.php, factura.php
+- Competencias (admin): modulos\pagos\competencias.php, factura_competencia.php
+- Horarios (admin/docente): modulos\horarios\gestionar.php, ver.php
+- Asistencias (admin/docente): modulos\asistencias\registrar.php, reporte.php
+
+Modelo de datos (tablas clave)
+- horarios, asistencia, pagos, competencias, competencia_pagos
+- Script de creación/migración: database\scripts\migrar.php
+
+Estructuras de datos implementadas (relevante para exposición)
+1) Lista doblemente enlazada circular (PHP) para navegación de registros
+- Uso: navegación “Anterior / Siguiente” en vista circular de pagos.
+- Archivo principal: modulos\pagos\listar.php
+  - Clases: DoublyNode, DoublyCircularList
+  - Métodos clave: append(), get()
+- También existe una variante para registros de competencias:
+  - Archivo: modulos\pagos\competencias.php (DoublyCircularListReg)
+
+2) Árbol binario de búsqueda (BST) para autocompletado por prefijo (JavaScript)
+- Uso: sugerencias mientras se escribe el nombre de un deportista.
+- Idea: insertar claves normalizadas (sin tildes, minúsculas), luego prefixSearch().
+- Archivos donde está implementado:
+  - modulos\pagos\registrar.php
+  - modulos\pagos\listar.php
+  - modulos\pagos\competencias.php
+- Operaciones clave: insert(), lowerBound(), successor(), prefixSearch()
+
+Memoria (volátil vs no volátil) aplicada al proyecto
+- No volátil: MySQL guarda datos persistentes (pagos, asistencia, horarios, etc.).
+- Volátil:
+  - Sesión PHP (rol/usuario/docente) durante la ejecución.
+  - Estructuras en memoria (lista circular / BST) construidas para la interfaz.
+
+Recursividad
+- En esta versión no se usa recursividad explícita como patrón principal; los recorridos usados son iterativos.
+
+Archivos útiles para demos
+- Pagos (lista circular): modulos\pagos\listar.php
+- Autocompletado BST: modulos\pagos\registrar.php
+- Login y sesión: Login\login.php
+- Panel/iframe: public\index.php
